@@ -25,6 +25,7 @@ const footerLinks = {
     { label: "Audit & Compliance", href: "/compliance" },
     { label: "Govt. Schemes", href: "/schemes" },
     { label: "Press Room", href: "/press" },
+    { label: "FAQ & Support", href: "/faq" },
     { label: "Contact Us", href: "/contact" },
   ],
 };
