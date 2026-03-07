@@ -10,7 +10,7 @@ export default function DignityForAllPage() {
             {/* Hero Section */}
             <section className="bg-stone-900 text-white py-32 relative overflow-hidden">
                 <div className="absolute inset-0 opacity-100">
-                    <img src="/gallery/gallery_peaceful_departure_1772861335733.png" className="w-full h-full object-cover" />
+                    <img src="/gallery/gallery_peaceful_departure_1772861335733.png" alt="Dignity in Departure" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 bg-stone-900/40" />
                 </div>
                 <Container className="relative z-10">
@@ -40,7 +40,7 @@ export default function DignityForAllPage() {
                                     History will judge us by how we treated those who could do nothing for us.
                                 </p>
                                 <p className="font-bold text-stone-800 italic border-l-4 border-[#7ab800] pl-6">
-                                    "A funeral is not for the dead, it is a statement of our humanity for the living."
+                                    &quot;A funeral is not for the dead, it is a statement of our humanity for the living.&quot;
                                 </p>
                                 <p>
                                     This campaign funds the entire lifecycle of a response: from the moment we

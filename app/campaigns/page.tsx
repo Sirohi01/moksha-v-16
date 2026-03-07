@@ -54,7 +54,7 @@ export default function CampaignsPage() {
             {/* Hero Section */}
             <section className="bg-stone-900 text-white py-24 relative overflow-hidden">
                 <div className="absolute inset-0 opacity-100">
-                    <img src="/gallery/gallery_community_support_1772861359875.png" className="w-full h-full object-cover" />
+                    <img src="/gallery/gallery_community_support_1772861359875.png" alt="Community Support" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 bg-stone-900/60" />
                 </div>
                 <Container>
@@ -126,7 +126,7 @@ export default function CampaignsPage() {
                 <Container>
                     <div className="max-w-4xl mx-auto p-12 md:p-20 bg-stone-50 border border-stone-200 rounded-[5rem] text-center shadow-inner relative overflow-hidden">
                         <div className="absolute top-0 right-0 w-64 h-64 bg-[#7ab800]/5 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2" />
-                        <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-stone-800 mb-8 leading-[0.85]">CAN'T CHOOSE A <span className="text-[#7ab800]">CAUSE?</span></h2>
+                        <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-stone-800 mb-8 leading-[0.85]">CAN&apos;T CHOOSE A <span className="text-[#7ab800]">CAUSE?</span></h2>
                         <p className="text-stone-500 font-medium text-lg leading-relaxed mb-12">
                             Your general contribution allows us to allocate funds to the
                             most urgent needs of the hour. Trust us to lead where the pain is deepest.

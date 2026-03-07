@@ -69,7 +69,7 @@ export default function StoriesPage() {
                     <div className="max-w-4xl mx-auto p-12 md:p-20 bg-stone-50 rounded-[5rem] text-center border border-stone-200 overflow-hidden relative">
                         <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-stone-800 leading-[0.85] mb-8">GET STORIES IN YOUR <span className="text-[#7ab800]">INBOX</span></h2>
                         <p className="text-stone-500 font-medium text-lg leading-relaxed mb-12">
-                            Subscribe to 'The Dignity Dispatch'—a monthly long-form narrative series about the souls we serve.
+                            Subscribe to &apos;The Dignity Dispatch&apos;—a monthly long-form narrative series about the souls we serve.
                             No spam, just humanity.
                         </p>
                         <div className="flex flex-col md:flex-row gap-4 max-w-xl mx-auto">

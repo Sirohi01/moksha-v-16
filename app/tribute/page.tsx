@@ -9,7 +9,7 @@ export default function TributePage() {
         { title: "Honor a Special Day", desc: "Celebrate your own birthday or anniversary by sponsoring the last rites of a person who has no one left.", icon: Calendar },
         { title: "In Loving Memory", desc: "Remember your own parents or loved ones by donor-sponsoring a dignified cremation on their death anniversary.", icon: Flower },
         { title: "Tribute Fund", desc: "Start a collective drive with your community or office teammates to honor a coworker or elder who has passed.", icon: Heart },
-        { title: "Memorial Plaque", desc: "For significant tribute donations, we will place a physical or digital plaque in our next response center in your loved one's name.", icon: ShieldCheck },
+        { title: "Memorial Plaque", desc: "For significant tribute donations, we will place a physical or digital plaque in our next response center in your loved one&apos;s name.", icon: ShieldCheck },
     ];
 
     return (
@@ -62,7 +62,7 @@ export default function TributePage() {
                     <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-16">
                         <div className="md:w-1/2">
                             <div className="relative aspect-[3/4] rounded-[3rem] overflow-hidden grayscale group hover:grayscale-0 transition-all duration-700 shadow-2xl">
-                                <img src="/gallery/gallery_peaceful_departure_1772861335733.png" className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700" alt="Offering Flower" />
+                                <img src="/gallery/gallery_peaceful_departure_1772861335733.png" className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700" alt="Dignified Offering" />
                                 <div className="absolute inset-0 bg-gradient-to-t from-stone-900/60 to-transparent" />
                             </div>
                         </div>
@@ -70,9 +70,9 @@ export default function TributePage() {
                             <Flower className="text-[#7ab800] mb-8" size={32} />
                             <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-stone-800 leading-[0.9] mb-8">THE BEAUTY OF <br /><span className="text-[#7ab800]">REMEMBRANCE</span></h2>
                             <p className="text-stone-500 font-medium text-lg leading-relaxed mb-12 italic">
-                                "Giving a forgotten soul a name and a prayer is the highest form of service.
+                                &quot;Giving a forgotten soul a name and a prayer is the highest form of service.
                                 When we do it in the name of our own ancestors, we create a circle of divinity
-                                that heals the entire world."
+                                that heals the entire world.&quot;
                             </p>
                             <Button className="w-full md:w-auto px-12 py-5 bg-[#7ab800] rounded-full text-[12px] font-black shadow-2xl shadow-[#7ab800]/20">START A TRIBUTE NOW</Button>
                         </div>

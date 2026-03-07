@@ -10,7 +10,7 @@ export default function SaathiShelterPage() {
             {/* Hero Section */}
             <section className="bg-stone-900 text-white py-32 relative overflow-hidden">
                 <div className="absolute inset-0 opacity-100">
-                    <img src="/gallery/gallery_volunteer_meeting_1772862633347.png" className="w-full h-full object-cover" />
+                    <img src="/gallery/gallery_volunteer_meeting_1772862633347.png" alt="Volunteer Meeting" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 bg-stone-900/50" />
                 </div>
                 <Container className="relative z-10">
@@ -18,7 +18,7 @@ export default function SaathiShelterPage() {
                         <Tent className="text-[#7ab800] mb-8" size={64} />
                         <h1 className="text-5xl md:text-8xl font-black uppercase tracking-tighter leading-[0.8] mb-8">SAATHI <br /><span className="text-[#7ab800]">SHELTER</span></h1>
                         <p className="text-stone-300 text-xl font-medium leading-relaxed mb-12">
-                            Our Saathis give everything to the mission. It's time we provide them
+                            Our Saathis give everything to the mission. It&apos;s time we provide them
                             with a home, mental health support, and a safety net for their families.
                         </p>
                         <Button className="px-12 py-5 bg-[#7ab800] text-white">DONATE TO THE SHELTER FUND</Button>

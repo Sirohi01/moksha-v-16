@@ -10,7 +10,7 @@ export default function SacredRiverPage() {
             {/* Hero Section */}
             <section className="bg-stone-900 text-white py-32 relative overflow-hidden">
                 <div className="absolute inset-0 opacity-100">
-                    <img src="/gallery/gallery_cremation_ceremony_1772861295131.png" className="w-full h-full object-cover" />
+                    <img src="/gallery/gallery_cremation_ceremony_1772861295131.png" alt="Sacred River Ceremony" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 bg-stone-900/50" />
                 </div>
                 <Container className="relative z-10 text-center">
@@ -39,7 +39,7 @@ export default function SacredRiverPage() {
                             <p className="text-stone-500 font-medium text-lg leading-relaxed mb-10">
                                 Traditional ash immersion often involves non-biodegradable items that
                                 choke our rivers. This campaign focuses on providing eco-friendly
-                                'Ash-Immersion Kits' and organizing weekly riverfront cleaning drives
+                                &apos;Ash-Immersion Kits&apos; and organizing weekly riverfront cleaning drives
                                 led by our Saathis.
                             </p>
                             <div className="flex gap-4">

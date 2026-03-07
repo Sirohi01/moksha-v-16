@@ -25,7 +25,7 @@ export default function RemembrancePage() {
                         </div>
                         <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-[0.85] mb-8">WALL OF <span className="text-[#7ab800]">REMEMBRANCE</span></h1>
                         <p className="text-stone-400 text-lg md:text-xl font-medium leading-relaxed">
-                            We "Name the Nameless." This is a sacred digital space for the souls we have
+                            We &quot;Name the Nameless.&quot; This is a sacred digital space for the souls we have
                             served—because every single person deserves a legacy of dignity.
                         </p>
                     </div>
@@ -58,7 +58,7 @@ export default function RemembrancePage() {
                                     <p className="text-stone-400 font-black text-[10px] uppercase tracking-widest">{memorial.city}</p>
                                 </div>
                                 <p className="text-stone-500 font-medium text-sm leading-relaxed mb-10 italic">
-                                    "{memorial.tribute}"
+                                    &quot;{memorial.tribute}&quot;
                                 </p>
 
                                 <div className="flex items-center justify-between border-t border-stone-50 pt-8 mt-auto">
@@ -94,7 +94,7 @@ export default function RemembrancePage() {
                         <div className="w-20 h-20 rounded-full bg-white flex items-center justify-center mx-auto mb-10 shadow-lg relative z-10">
                             <Heart className="text-[#7ab800]" size={36} fill="#7ab800" />
                         </div>
-                        <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-stone-800 leading-[0.85] mb-8">"NO SOUL SHOULD BE <span className="text-[#7ab800]">FORGOTTEN</span>"</h2>
+                        <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-stone-800 leading-[0.85] mb-8">&quot;NO SOUL SHOULD BE <span className="text-[#7ab800]">FORGOTTEN</span>&quot;</h2>
                         <p className="text-stone-500 font-medium text-lg leading-relaxed mb-10">
                             The Wall of Remembrance is not just a database; it is our commitment to ensure
                             that even those who left this world with nothing, leave it with a memory.

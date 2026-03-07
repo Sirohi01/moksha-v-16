@@ -74,7 +74,7 @@ export default function OurReachPage() {
                             </div>
                             <h3 className="text-2xl font-black uppercase tracking-tighter mb-4 leading-none text-white">WANT US IN YOUR CITY?</h3>
                             <p className="text-stone-400 font-medium text-sm leading-relaxed mb-8">
-                                Help us expand the 'Force of Dignity' to your city. We provide infrastructure, training, and legal support.
+                                Help us expand the &apos;Force of Dignity&apos; to your city. We provide infrastructure, training, and legal support.
                             </p>
                             <Button className="w-full bg-white text-stone-900 font-black py-4 hover:shadow-[0_20px_40px_rgba(255,255,255,0.2)]">
                                 REQUEST EXPANSION

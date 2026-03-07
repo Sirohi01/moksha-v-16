@@ -10,7 +10,7 @@ export default function AdoptACityPage() {
             {/* Hero Section */}
             <section className="bg-stone-900 text-white py-32 relative overflow-hidden text-center">
                 <div className="absolute inset-0 opacity-100">
-                    <img src="/gallery/gallery_ambulance_unit_1772862517482.png" className="w-full h-full object-cover" />
+                    <img src="/gallery/gallery_ambulance_unit_1772862517482.png" alt="Ambulance Response Unit" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 bg-stone-900/50" />
                 </div>
                 <Container className="relative z-10">
@@ -44,7 +44,7 @@ export default function AdoptACityPage() {
                                 <Building size={32} />
                             </div>
                             <h4 className="font-black text-xl mb-4 tracking-tighter uppercase">PERMANENT HUD</h4>
-                            <p className="text-stone-500 text-sm leading-relaxed">A specialized 'Moksha Kendra' for storage of materials and volunteer coordination.</p>
+                            <p className="text-stone-500 text-sm leading-relaxed">A specialized &apos;Moksha Kendra&apos; for storage of materials and volunteer coordination.</p>
                         </div>
                         <div className="flex flex-col items-center text-center p-8 bg-stone-50 rounded-[3rem] border border-stone-100 shadow-inner">
                             <div className="w-16 h-16 rounded-2xl bg-white shadow-lg flex items-center justify-center text-[#7ab800] mb-8">

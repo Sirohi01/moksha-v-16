@@ -64,7 +64,7 @@ export default function PrivacyPolicyPage() {
                                 <h3 className="text-xl font-black uppercase tracking-tighter text-stone-800 mb-6">Updates to This Policy</h3>
                                 <p className="text-stone-500 leading-relaxed mb-6">
                                     We may update our Privacy Policy from time to time to reflect changes in legal
-                                    requirements or our operational practices. The 'Last Updated' date at the bottom
+                                    requirements or our operational practices. The &apos;Last Updated&apos; date at the bottom
                                     of this page indicates when the latest changes were made.
                                 </p>
                                 <p className="text-stone-400 text-xs font-black uppercase tracking-widest">Last Updated: March 2024</p>

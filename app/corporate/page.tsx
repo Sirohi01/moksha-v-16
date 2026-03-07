@@ -25,7 +25,7 @@ export default function CorporatePage() {
                         <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-[0.85] mb-8">CORPORATE <br /><span className="text-[#7ab800]">IMPACT</span> PARTNERS</h1>
                         <p className="text-stone-400 text-lg md:text-xl font-medium leading-relaxed">
                             Scale your CSR impact by supporting the most fundamental human right:
-                            the right to a dignified departure. Partner with India's largest response network.
+                            the right to a dignified departure. Partner with India&apos;s largest response network.
                         </p>
                     </div>
                 </Container>
@@ -80,7 +80,7 @@ export default function CorporatePage() {
                         </div>
                         <div className="lg:w-1/2 w-full">
                             <div className="aspect-video rounded-[3rem] overflow-hidden shadow-2xl relative group">
-                                <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=2000&auto=format&fit=crop" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" />
+                                <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=2000&auto=format&fit=crop" alt="Corporate Partnership" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" />
                                 <div className="absolute inset-0 bg-stone-900/40 flex items-center justify-center">
                                     <button className="bg-white w-20 h-20 rounded-full flex items-center justify-center text-[#7ab800] shadow-2xl hover:scale-110 transition-all">
                                         <ChevronRight size={32} />

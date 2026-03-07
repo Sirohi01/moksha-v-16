@@ -370,7 +370,7 @@ export default function HomePage() {
             </div>
             <div className="flex-1">
               <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tighter text-stone-900 leading-none mb-4">LEAVE A LEGACY <br /><span className="text-[#7ab800]">IN THEIR HONOR</span></h2>
-              <p className="text-stone-500 font-medium text-lg leading-snug mb-8">Donate a 'Sacred Kit' in memory of your loved ones. We will perform the rites in their name as a direct tribute to their life.</p>
+              <p className="text-stone-500 font-medium text-lg leading-snug mb-8">Donate a &apos;Sacred Kit&apos; in memory of your loved ones. We will perform the rites in their name as a direct tribute to their life.</p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
                 <div className="flex items-center gap-4 p-4 rounded-2xl bg-stone-50 border border-stone-100 italic">
                   <Star className="text-orange-500 shrink-0" size={24} />
@@ -479,7 +479,7 @@ export default function HomePage() {
               <div className="relative">
                 {testimonialSlides.map((t, i) => (
                   <div key={i} className={cn("transition-all duration-1000", i === currentTestimonial ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 absolute inset-0")}>
-                    <p className="text-white text-xl md:text-3xl font-black italic tracking-tighter leading-tight mb-6">"{t.quote}"</p>
+                    <p className="text-white text-xl md:text-3xl font-black italic tracking-tighter leading-tight mb-6">&quot;{t.quote}&quot;</p>
                     <p className="text-stone-400 font-bold uppercase text-xs tracking-widest">— {t.author}</p>
                   </div>
                 ))}
