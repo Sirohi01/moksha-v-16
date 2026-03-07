@@ -10,7 +10,7 @@ const config: Config = {
     extend: {
       colors: {
         saffron: {
-          50:  "#fff8f0",
+          50: "#fff8f0",
           100: "#ffedd5",
           200: "#fed7aa",
           300: "#fdba74",
@@ -22,7 +22,7 @@ const config: Config = {
           900: "#7c2d12",
         },
         cream: {
-          50:  "#fefdf8",
+          50: "#fefdf8",
           100: "#fdf8ed",
           200: "#faf0d7",
           300: "#f5e4b8",
@@ -34,7 +34,7 @@ const config: Config = {
           900: "#5a461a",
         },
         gold: {
-          50:  "#fffbeb",
+          50: "#fffbeb",
           100: "#fef3c7",
           200: "#fde68a",
           300: "#fcd34d",
@@ -46,7 +46,7 @@ const config: Config = {
           900: "#78350f",
         },
         stone: {
-          50:  "#fafaf9",
+          50: "#fafaf9",
           100: "#f5f5f4",
           200: "#e7e5e4",
           300: "#d6d3d1",
@@ -67,6 +67,8 @@ const config: Config = {
         "fade-in": "fadeIn 0.6s ease-out forwards",
         "slide-up": "slideUp 0.7s ease-out forwards",
         "pulse-slow": "pulse 3s ease-in-out infinite",
+        "spin-slow": "spin 30s linear infinite",
+        "spin-slow-reverse": "spin-reverse 30s linear infinite",
       },
       keyframes: {
         fadeIn: {
@@ -76,6 +78,10 @@ const config: Config = {
         slideUp: {
           from: { opacity: "0", transform: "translateY(30px)" },
           to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "spin-reverse": {
+          from: { transform: "rotate(360deg)" },
+          to: { transform: "rotate(0deg)" },
         },
       },
     },

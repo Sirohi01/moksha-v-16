@@ -4,11 +4,6 @@ import { Container } from "@/components/ui/Elements";
 import Image from "next/image";
 import { useState } from "react";
 import { X, Maximize2, Camera, MapPin, Calendar } from "lucide-react";
-
-// Note: In Next.js App Router, metadata must be in a Server Component or exported from one.
-// Since this is a Client Component, we omit the export metadata here 
-// or move the logic to a layout.
-
 const galleryImages = [
     {
         src: "/gallery/gallery_cremation_ceremony_1772861295131.png",

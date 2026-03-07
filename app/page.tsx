@@ -127,41 +127,53 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Right side - Decorative illustration area */}
+            {/* Right side - Decorative illustration area with slow rotation */}
             <div className="relative hidden lg:block">
-              {/* Decorative circles and shapes */}
-              <div className="relative w-full h-[500px]">
-                {/* Large circle with gradient */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-gradient-to-br from-saffron-100 to-orange-100 opacity-40" aria-hidden="true" />
+              <div className="relative w-full h-[600px] flex items-center justify-center">
+                {/* Large circle with gradient - rotating background */}
+                <div className="absolute w-[450px] h-[450px] rounded-full bg-gradient-to-br from-saffron-100/50 to-orange-100/50 blur-xl animate-spin-slow" aria-hidden="true" />
 
-                {/* Floating stats cards */}
-                <div className="absolute top-8 right-8 bg-white rounded-2xl p-6 shadow-xl border border-stone-100 max-w-[180px] transform hover:scale-105 transition-transform">
-                  <Flame className="w-8 h-8 text-saffron-600 mb-3" />
-                  <p className="text-3xl font-bold font-serif text-stone-900">{mockStats.totalCremations.toLocaleString()}+</p>
-                  <p className="text-sm text-stone-600 mt-1">Cremations</p>
+                {/* Orbiting container for stats cards */}
+                <div className="absolute inset-0 animate-spin-slow">
+                  {/* Total Cremations */}
+                  <div className="absolute top-[10%] right-[10%] animate-spin-slow-reverse">
+                    <div className="bg-white rounded-2xl p-6 shadow-2xl border border-stone-100 max-w-[180px] hover:scale-110 transition-transform duration-300">
+                      <div className="w-12 h-12 bg-saffron-50 rounded-full flex items-center justify-center mb-3">
+                        <Flame className="w-6 h-6 text-saffron-600" />
+                      </div>
+                      <p className="text-3xl font-bold font-serif text-stone-900">{mockStats.totalCremations.toLocaleString()}+</p>
+                      <p className="text-xs font-semibold text-stone-500 uppercase tracking-widest mt-1">Cremations</p>
+                      <div className="mt-2 h-1 w-8 bg-saffron-400 rounded-full" />
+                    </div>
+                  </div>
+
+                  {/* Cities Covered */}
+                  <div className="absolute top-1/2 left-0 -translate-y-1/2 animate-spin-slow-reverse">
+                    <div className="bg-white rounded-2xl p-6 shadow-2xl border border-stone-100 max-w-[180px] hover:scale-110 transition-transform duration-300">
+                      <div className="w-12 h-12 bg-orange-50 rounded-full flex items-center justify-center mb-3">
+                        <MapPin className="w-6 h-6 text-orange-600" />
+                      </div>
+                      <p className="text-3xl font-bold font-serif text-stone-900">{mockStats.citiesCovered}</p>
+                      <p className="text-xs font-semibold text-stone-500 uppercase tracking-widest mt-1">Cities Covered</p>
+                    </div>
+                  </div>
+
+                  {/* Active Volunteers */}
+                  <div className="absolute bottom-[10%] right-[20%] animate-spin-slow-reverse">
+                    <div className="bg-white rounded-2xl p-6 shadow-2xl border border-stone-100 max-w-[180px] hover:scale-110 transition-transform duration-300">
+                      <div className="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center mb-3">
+                        <Users className="w-6 h-6 text-amber-600" />
+                      </div>
+                      <p className="text-3xl font-bold font-serif text-stone-900">{mockStats.activeVolunteers}+</p>
+                      <p className="text-xs font-semibold text-stone-500 uppercase tracking-widest mt-1">Volunteers</p>
+                    </div>
+                  </div>
                 </div>
 
-                <div className="absolute top-1/2 -translate-y-1/2 left-0 bg-white rounded-2xl p-6 shadow-xl border border-stone-100 max-w-[180px] transform hover:scale-105 transition-transform">
-                  <MapPin className="w-8 h-8 text-orange-600 mb-3" />
-                  <p className="text-3xl font-bold font-serif text-stone-900">{mockStats.citiesCovered}</p>
-                  <p className="text-sm text-stone-600 mt-1">Cities Covered</p>
-                </div>
-
-                <div className="absolute bottom-8 right-16 bg-white rounded-2xl p-6 shadow-xl border border-stone-100 max-w-[180px] transform hover:scale-105 transition-transform">
-                  <Users className="w-8 h-8 text-amber-600 mb-3" />
-                  <p className="text-3xl font-bold font-serif text-stone-900">{mockStats.activeVolunteers}+</p>
-                  <p className="text-sm text-stone-600 mt-1">Volunteers</p>
-                </div>
-
-                {/* Central Om symbol */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-9xl opacity-10 font-serif select-none pointer-events-none" aria-hidden="true">
+                {/* Central Om symbol - static center */}
+                <div className="relative z-10 text-[120px] opacity-10 font-serif select-none pointer-events-none text-saffron-900" aria-hidden="true">
                   ॐ
                 </div>
-
-                {/* Small decorative dots */}
-                <div className="absolute top-20 left-20 w-3 h-3 rounded-full bg-saffron-400" aria-hidden="true" />
-                <div className="absolute bottom-32 left-32 w-2 h-2 rounded-full bg-orange-400" aria-hidden="true" />
-                <div className="absolute top-40 right-24 w-2 h-2 rounded-full bg-amber-400" aria-hidden="true" />
               </div>
             </div>
           </div>
@@ -195,13 +207,6 @@ export default function HomePage() {
                 </div>
               );
             })}
-          </div>
-          <div className="text-center mt-10">
-            <Link href="/services">
-              <Button variant="outline">
-                View All Services <ChevronRight className="w-4 h-4 ml-1" />
-              </Button>
-            </Link>
           </div>
         </Container>
       </section>
