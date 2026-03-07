@@ -1,16 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Lato:wght@300;400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700;900&family=Lato:wght@300;400;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --saffron-primary: #ea580c;
-  --saffron-light: #fed7aa;
-  --cream-bg: #fdf8ed;
-  --gold-accent: #d97706;
-  --text-dark: #1c1917;
-  --text-muted: #78716c;
+  --smile-green: #7ab800;
+  --smile-green-dark: #5b8a00;
+  --stone-900: #1c1917;
+  --stone-500: #78716c;
 }
 
 * {
@@ -22,45 +20,51 @@ html {
 }
 
 body {
-  background-color: var(--cream-bg);
-  color: var(--text-dark);
+  background-color: #ffffff;
+  color: var(--stone-900);
   font-family: 'DM Sans', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4, h5 {
-  font-family: 'Playfair Display', Georgia, serif;
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.05em;
 }
 
 @layer utilities {
-  .text-gradient-saffron {
-    background: linear-gradient(135deg, #ea580c, #d97706);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .bg-smile-green {
+    background-color: var(--smile-green);
   }
+  
+  .text-smile-green {
+    color: var(--smile-green);
+  }
+}
 
-  .bg-texture {
-    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ea580c' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  }
+/* Custom scrollbar for a cleaner look */
+::-webkit-scrollbar {
+  width: 8px;
+}
 
-  .section-divider {
-    background: linear-gradient(90deg, transparent, #ea580c40, transparent);
-    height: 1px;
-  }
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
 
-  /* Animated gradient for hero text */
-  @keyframes gradient {
-    0%, 100% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-  }
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
 
-  .animate-gradient {
-    background-size: 200% 200%;
-    animation: gradient 8s ease infinite;
-  }
+::-webkit-scrollbar-thumb:hover {
+  background: var(--smile-green);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out forwards;
 }

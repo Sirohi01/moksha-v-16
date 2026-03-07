@@ -2,23 +2,32 @@ import Link from "next/link";
 import { Flame, Phone, Mail, MapPin, Heart } from "lucide-react";
 
 const footerLinks = {
-  Services: [
-    { label: "Cremation Services", href: "/services" },
-    { label: "Documentation", href: "/services" },
-    { label: "Family Support", href: "/services" },
+  Mission: [
     { label: "How It Works", href: "/how-it-works" },
+    { label: "Cremation Services", href: "/services" },
+    { label: "Our Reach", href: "/our-reach" },
+    { label: "About Our Force", href: "/about" },
+    { label: "Board & Advisors", href: "/board" },
   ],
-  "Get Involved": [
-    { label: "Volunteer", href: "/volunteer" },
-    { label: "Donate", href: "/donate" },
-    { label: "Report a Body", href: "/report" },
-    { label: "Partner NGO", href: "/contact" },
+  Action: [
+    { label: "Report a Case", href: "/report" },
+    { label: "Saathi Portal", href: "/volunteer" },
+    { label: "Donate Now", href: "/donate" },
+    { label: "Corporate CSR", href: "/corporate" },
+    { label: "Contact Us", href: "/contact" },
   ],
-  Resources: [
+  Legacy: [
+    { label: "Remembrance Wall", href: "/remembrance" },
+    { label: "Legacy Giving", href: "/legacy-giving" },
+    { label: "Sponsor a Tribute", href: "/tribute" },
+    { label: "Stories of Change", href: "/stories" },
+    { label: "Documentaries", href: "/documentaries" },
+  ],
+  Trust: [
     { label: "Transparency Dashboard", href: "/transparency" },
-    { label: "Unidentified Database", href: "/database" },
+    { label: "Audit & Compliance", href: "/compliance" },
     { label: "Government Schemes", href: "/schemes" },
-    { label: "Media & Awareness", href: "/media" },
+    { label: "Press Room", href: "/press" },
     { label: "FAQ", href: "/faq" },
   ],
 };
@@ -42,21 +51,25 @@ export default function Footer() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-9 h-9 bg-gradient-to-br from-saffron-500 to-gold-600 rounded-lg flex items-center justify-center">
-                <Flame className="w-5 h-5 text-white" />
-              </div>
+            <div className="flex items-center gap-4 mb-6">
+              {/* <div className="relative w-14 h-14 overflow-hidden bg-white/5 rounded-2xl p-2 border border-white/10">
+                <img
+                  src="/logo.png"
+                  alt="Moksha Seva Logo"
+                  className="w-full h-full object-contain grayscale invert opacity-80"
+                />
+              </div> */}
               <div>
-                <span className="font-serif text-lg font-bold text-white">Moksha Seva</span>
-                <span className="text-xs text-stone-400 block">Dignity in Departure</span>
+                <span className="font-sans text-2xl font-black text-white leading-none block tracking-tighter uppercase">Moksha Seva</span>
+                <span className="text-[10px] text-[#7ab800] font-black uppercase tracking-[0.3em] mt-1 block">Liberation Through Service</span>
               </div>
             </div>
-            <p className="text-stone-400 text-sm leading-relaxed mb-6 max-w-xs">
-              Providing dignified cremation services for unclaimed bodies, homeless individuals,
-              and poor families — because every soul deserves a respectful farewell.
+            <p className="text-stone-400 text-sm font-medium leading-relaxed mb-8 max-w-sm">
+              An official mission providing the last rites of dignity for the unclaimed, the homeless,
+              and those forgotten by society. Operating with absolute transparency and devotion.
             </p>
             <div className="space-y-2 text-sm">
               <a href="tel:+911800123456" className="flex items-center gap-2 text-stone-400 hover:text-saffron-400">
@@ -96,7 +109,7 @@ export default function Footer() {
 
         <div className="border-t border-stone-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-stone-500 text-xs">
-            © {new Date().getFullYear()} Moksha Seva. Registered NGO — 12A & 80G certified.
+            © {new Date().getFullYear()} encodency. Registered NGO — 12A & 80G certified.
           </p>
           <p className="text-stone-500 text-xs flex items-center gap-1">
             Made with <Heart className="w-3 h-3 text-saffron-500 fill-saffron-500" /> for humanity

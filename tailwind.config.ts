@@ -57,6 +57,11 @@ const config: Config = {
           800: "#292524",
           900: "#1c1917",
         },
+        smileGreen: {
+          DEFAULT: "#7ab800",
+          light: "#8bc63f",
+          dark: "#5b8a00",
+        },
       },
       fontFamily: {
         serif: ["'Playfair Display'", "Georgia", "serif"],

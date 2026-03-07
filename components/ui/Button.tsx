@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { type ButtonHTMLAttributes, forwardRef } from "react";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "outline" | "ghost" | "danger";
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "danger" | "white";
   size?: "sm" | "md" | "lg";
   loading?: boolean;
 }
@@ -14,25 +14,27 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const base =
-      "inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
+      "inline-flex items-center justify-center font-black uppercase tracking-tighter transition-all duration-200 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed text-center";
 
     const variants = {
       primary:
-        "bg-saffron-600 hover:bg-saffron-700 text-white focus:ring-saffron-500 shadow-sm",
+        "bg-[#7ab800] hover:bg-[#5b8a00] text-white shadow-xl", // Hardcoded hex for reliability
       secondary:
-        "bg-cream-200 hover:bg-cream-300 text-stone-800 focus:ring-cream-400",
+        "bg-[#1c1917] hover:bg-black text-white",
       outline:
-        "border-2 border-saffron-600 text-saffron-600 hover:bg-saffron-50 focus:ring-saffron-500",
+        "border-2 border-[#7ab800] text-[#7ab800] hover:bg-[#7ab800] hover:text-white",
+      white:
+        "border-2 border-white text-white hover:bg-white hover:text-[#1c1917]",
       ghost:
-        "text-saffron-600 hover:bg-saffron-50 focus:ring-saffron-300",
+        "text-[#7ab800] hover:bg-[#7ab800]/10",
       danger:
-        "bg-red-600 hover:bg-red-700 text-white focus:ring-red-500",
+        "bg-red-600 hover:bg-red-700 text-white",
     };
 
     const sizes = {
-      sm: "px-3 py-1.5 text-sm",
-      md: "px-5 py-2.5 text-sm",
-      lg: "px-7 py-3.5 text-base",
+      sm: "px-6 py-2.5 text-[11px]",
+      md: "px-8 py-3.5 text-xs",
+      lg: "px-12 py-5 text-base md:text-lg",
     };
 
     return (

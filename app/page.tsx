@@ -1,405 +1,580 @@
+"use client";
 import Link from "next/link";
 import {
-  Flame, Users, MapPin, Award, Heart, ChevronRight,
-  Eye, FileText, Phone, ArrowRight, Star, Shield
+  Flame, Users, Heart, FileText, Star, Shield, Play,
+  HandHeart, Globe, ArrowRight, Cross, HelpingHand,
+  Activity, Scale, Building2, ShieldCheck, Handshake
 } from "lucide-react";
 import Button from "@/components/ui/Button";
-import { StatsCard, SectionHeader, Container } from "@/components/ui/Elements";
-import { mockStats, mockCremationRecords } from "@/lib/mockData";
-import { formatCurrency, cn } from "@/lib/utils";
+import { Container } from "@/components/ui/Elements";
+import { useState, useEffect, useRef } from "react";
+import { cn } from "@/lib/utils";
 
-const services = [
-  {
-    icon: Flame,
-    title: "Dignified Cremation",
-    desc: "Full cremation services with proper religious rites for unclaimed and destitute individuals.",
-    color: "bg-saffron-100 text-saffron-700",
-  },
-  {
-    icon: FileText,
-    title: "Documentation",
-    desc: "Official death certificates, case records, and legal paperwork handled end-to-end.",
-    color: "bg-amber-100 text-amber-700",
-  },
-  {
-    icon: Users,
-    title: "Family Support",
-    desc: "Grief counseling, financial guidance, and government scheme assistance for poor families.",
-    color: "bg-orange-100 text-orange-700",
-  },
-  {
-    icon: MapPin,
-    title: "City Coverage",
-    desc: "Active operations across 38 cities with a network of trained volunteers and partners.",
-    color: "bg-yellow-100 text-yellow-700",
-  },
-  {
-    icon: Eye,
-    title: "Transparency",
-    desc: "Full public transparency — every case, every cremation, every certificate is publicly logged.",
-    color: "bg-green-100 text-green-700",
-  },
-  {
-    icon: Shield,
-    title: "Legal Compliance",
-    desc: "All operations follow government regulations with proper police coordination.",
-    color: "bg-blue-100 text-blue-700",
-  },
+// Optimized Hero Slides - Sorted for Hindu Sacred Rituals and Dignified Departure
+const heroSlides = [
+  "/gallery/image1.png",
+  "/gallery/image2.png",
+  "/gallery/image3.png",
+  "/gallery/image4.png",
+  "/gallery/image5.png",
+  "/gallery/image6.png",
 ];
 
-const howItWorks = [
-  { step: "01", title: "Report", desc: "Anyone reports an unclaimed body through our platform, helpline, or via police/hospital." },
-  { step: "02", title: "Verify", desc: "Our team coordinates with authorities within 24 hours to verify and document the case." },
-  { step: "03", title: "Identify", desc: "We attempt to identify the person through our database, social media, and authorities." },
-  { step: "04", title: "Cremate", desc: "If identification fails within 72 hours, dignified cremation is conducted with full rites." },
-  { step: "05", title: "Certify", desc: "An official cremation certificate is issued and published on our public dashboard." },
+const programmes = [
+  { title: "LAST RIDE", icon: Flame, color: "text-orange-600", dot: "bg-orange-50", desc: "Providing dignified transportation and final rites for unclaimed souls." },
+  { title: "DESTITUTE CARE", icon: Heart, color: "text-rose-600", dot: "bg-rose-50", desc: "Supporting poor families with logistical and financial aid during loss." },
+  { title: "ADVOCACY", icon: Users, color: "text-blue-600", dot: "bg-blue-50", desc: "Sensitizing communities about the right to a dignified departure." },
+  { title: "DOCUMENTATION", icon: FileText, color: "text-slate-600", dot: "bg-slate-50", desc: "Ensuring legal compliance and proper record-keeping for every case." },
+  { title: "GRASSROOTS", icon: HelpingHand, color: "text-[#7ab800]", dot: "bg-green-50", desc: "Empowering local volunteers and partners in 38+ cities." },
+  { title: "EMERGENCY", icon: Cross, color: "text-red-600", dot: "bg-red-50", desc: "Responding to mass tragedies and natural disasters with swiftness." },
 ];
+
+const sdgs = [
+  { n: "01", t: "FINAL DIGNITY", c: "bg-orange-600", i: Heart },
+  { n: "02", t: "SACRED RITES", c: "bg-[#7ab800]", i: Flame },
+  { n: "03", t: "RESTORING HUMANITY", c: "bg-sky-700", i: Users },
+  { n: "04", t: "LEGAL SANCTITY", i: ShieldCheck, c: "bg-stone-700" },
+  { n: "05", t: "MISSION UNITY", c: "bg-indigo-600", i: Handshake },
+];
+
+const testimonialSlides = [
+  { quote: "Moksha Seva provided a dignified farewell when we had no one else to turn to.", author: "Rajesh K., Beneficiary" },
+  { quote: "Their dedication to the sacred rites of unclaimed souls is truly divine work.", author: "Pritam S., Local Partner" },
+  { quote: "A world-class organization that treats every human being with ultimate respect.", author: "Anita D., Volunteer" },
+];
+
+const govPartners = [
+  { name: "MCG", label: "MUNICIPAL CORPORATION" },
+  { name: "UP GOVT", label: "DEPARTMENT OF HEALTH" },
+  { name: "DELHI POLICE", label: "INSTITUTIONAL PARTNER" },
+  { name: "NRHM", label: "NATIONAL HEALTH MISSION" },
+];
+
+const campaigns = [
+  { t: "KASHI GHAT MISSION", d: "Revitalizing the final rites facilities at the sacred Manikarnika Ghat.", targeted: "₹5,00,000", raised: "₹3,20,000", p: "64%", img: "/gallery/image1.png" },
+  { t: "NEW ANTIM YATRA VAN", d: "Aiding the purchase of a specialized mobile unit for the Delhi-NCR hub.", targeted: "₹12,00,000", raised: "₹7,80,000", p: "65%", img: "/gallery/hero_moksha_1.png" },
+  { t: "SACRED OIL FUND", d: "Ensuring a steady supply of traditional oils and materials for unclaimed rites.", targeted: "₹1,00,000", raised: "₹85,000", p: "85%", img: "/gallery/gallery_peaceful_departure_1772861335733.png" },
+];
+
+const timeline = [
+  { year: "2018", event: "Mission started in a single city with 1 volunteer.", icon: Star, desc: "A humble beginning focused on the unclaimed souls of a single city hub." },
+  { year: "2020", event: "Reached the milestone of 500+ dignified cremations.", icon: Heart, desc: "Establishing ourselves as a beacon of hope for the destitute during times of loss." },
+  { year: "2023", event: "Expanded to 30+ cities across Northern India.", icon: Globe, desc: "Scaling our specialized mobile units to serve a wider humanitarian landscape." },
+  { year: "2026", event: "Operating in 38 cities with 400+ active volunteers.", icon: Users, desc: "A national force for terminal dignity, powered by thousands of supporters." },
+];
+
+const mediaLogos = ["TIMES OF INDIA", "DAINIK BHASKAR", "AAJ TAK", "NDTV", "HINDUSTAN TIMES"];
 
 export default function HomePage() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [currentTestimonial, setCurrentTestimonial] = useState(0);
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
+
+  const startTimer = () => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    timerRef.current = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 5000);
+  };
+
+  useEffect(() => {
+    startTimer();
+    const tTimer = setInterval(() => {
+      setCurrentTestimonial((prev) => (prev + 1) % testimonialSlides.length);
+    }, 6000);
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+      clearInterval(tTimer);
+    };
+  }, []);
+
   return (
-    <>
-      {/* ── HERO ── */}
-      <section className="relative overflow-hidden bg-white min-h-[95vh] flex items-center">
-        {/* Modern geometric background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-cream-50 via-white to-saffron-50" aria-hidden="true" />
+    <div className="bg-white min-h-screen font-sans">
+      {/* ── HERO (HINDU RITUALS & SACRED DEPARTURE) ── */}
+      <section className="relative h-[85vh] w-full overflow-hidden bg-black border-b-[8px] border-[#7ab800]">
+        {heroSlides.map((src, idx) => (
+          <div
+            key={src}
+            className={cn(
+              "absolute inset-0 transition-all duration-[2000ms] ease-in-out",
+              idx === currentSlide ? "opacity-100 scale-100 z-10" : "opacity-0 scale-105 z-0"
+            )}
+          >
+            <img
+              src={src}
+              alt="Moksha Seva Sacred Mission"
+              className="w-full h-full object-cover"
+              style={{ imageRendering: 'auto', WebkitBackfaceVisibility: 'hidden', backfaceVisibility: 'hidden' }}
+              decoding="sync"
+            />
+          </div>
+        ))}
 
-        {/* Decorative shapes */}
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-gradient-to-bl from-saffron-100/40 via-orange-50/30 to-transparent rounded-full -translate-y-1/2 translate-x-1/3 blur-3xl" aria-hidden="true" />
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-tr from-amber-100/30 to-transparent rounded-full translate-y-1/3 -translate-x-1/4 blur-2xl" aria-hidden="true" />
-
-        {/* Elegant pattern overlay */}
-        <div className="absolute inset-0 opacity-[0.03]" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ea580c' fill-opacity='1' fill-rule='evenodd'/%3E%3C/svg%3E")`
-        }} aria-hidden="true" />
-
-        {/* Sacred Om symbol - elegant placement */}
-        <div className="absolute top-1/4 right-[10%] opacity-[0.04] text-[200px] font-serif select-none pointer-events-none" aria-hidden="true">
-          ॐ
+        {/* Dynamic Progress Indicator (Smile Style) */}
+        <div className="absolute bottom-0 left-0 right-0 z-20 h-2 flex bg-black/10">
+          {heroSlides.map((_, idx) => (
+            <div key={idx} className="flex-1 h-full overflow-hidden bg-white/10">
+              <div
+                className={cn(
+                  "h-full bg-[#7ab800] transition-all duration-[5000ms] ease-linear",
+                  idx === currentSlide ? "w-full" : "w-0"
+                )}
+              />
+            </div>
+          ))}
         </div>
 
-        <Container className="relative py-20 lg:py-28">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left content */}
-            <div className="max-w-2xl">
-              {/* Trust badge */}
-              <div className="inline-flex items-center gap-2.5 bg-gradient-to-r from-saffron-50 to-orange-50 border border-saffron-200 rounded-full px-4 py-2 mb-6 shadow-sm">
-                <Shield className="w-4 h-4 text-saffron-600" />
-                <span className="text-saffron-800 text-sm font-semibold">
-                  Registered NGO · 12A & 80G Certified
-                </span>
-              </div>
-
-              {/* Main heading */}
-              <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold text-stone-900 leading-[1.1] mb-6">
-                Every Soul Deserves{" "}
-                <span className="relative inline-block">
-                  <span className="relative z-10 text-saffron-600">Dignity</span>
-                  <span className="absolute bottom-2 left-0 w-full h-3 bg-saffron-200/60 -rotate-1" aria-hidden="true" />
-                </span>
-              </h1>
-
-              {/* Subheading */}
-              <p className="text-stone-600 text-xl md:text-2xl leading-relaxed mb-8 font-light">
-                Providing respectful cremation services for unclaimed bodies and families in need — bringing dignity to every final journey.
-              </p>
-
-              {/* CTA Buttons */}
-              <div className="flex flex-wrap gap-4 mb-10">
-                <Link href="/donate">
-                  <Button size="lg" className="bg-saffron-600 hover:bg-saffron-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 px-8">
-                    <Heart className="w-5 h-5 mr-2" /> Support Our Mission
-                  </Button>
-                </Link>
-                <Link href="/report">
-                  <Button size="lg" variant="outline" className="border-2 border-stone-300 text-stone-700 hover:bg-stone-50 transition-all duration-300">
-                    Report a Case <ArrowRight className="w-4 h-4 ml-2" />
-                  </Button>
-                </Link>
-              </div>
-
-              {/* Quick contact */}
-              <div className="flex items-center gap-3 text-stone-600">
-                <Phone className="w-5 h-5 text-saffron-600" />
-                <span className="text-sm">24/7 Helpline:</span>
-                <a href="tel:+911800123456" className="text-lg font-semibold text-saffron-600 hover:text-saffron-700 transition-colors">
-                  1800-123-456
-                </a>
-              </div>
-            </div>
-
-            {/* Right side - Decorative illustration area with slow rotation */}
-            <div className="relative hidden lg:block">
-              <div className="relative w-full h-[600px] flex items-center justify-center">
-                {/* Large circle with gradient - rotating background */}
-                <div className="absolute w-[450px] h-[450px] rounded-full bg-gradient-to-br from-saffron-100/50 to-orange-100/50 blur-xl animate-spin-slow" aria-hidden="true" />
-
-                {/* Orbiting container for stats cards */}
-                <div className="absolute inset-0 animate-spin-slow">
-                  {/* Total Cremations */}
-                  <div className="absolute top-[10%] right-[10%] animate-spin-slow-reverse">
-                    <div className="bg-white rounded-2xl p-6 shadow-2xl border border-stone-100 max-w-[180px] hover:scale-110 transition-transform duration-300">
-                      <div className="w-12 h-12 bg-saffron-50 rounded-full flex items-center justify-center mb-3">
-                        <Flame className="w-6 h-6 text-saffron-600" />
-                      </div>
-                      <p className="text-3xl font-bold font-serif text-stone-900">{mockStats.totalCremations.toLocaleString()}+</p>
-                      <p className="text-xs font-semibold text-stone-500 uppercase tracking-widest mt-1">Cremations</p>
-                      <div className="mt-2 h-1 w-8 bg-saffron-400 rounded-full" />
-                    </div>
-                  </div>
-
-                  {/* Cities Covered */}
-                  <div className="absolute top-1/2 left-0 -translate-y-1/2 animate-spin-slow-reverse">
-                    <div className="bg-white rounded-2xl p-6 shadow-2xl border border-stone-100 max-w-[180px] hover:scale-110 transition-transform duration-300">
-                      <div className="w-12 h-12 bg-orange-50 rounded-full flex items-center justify-center mb-3">
-                        <MapPin className="w-6 h-6 text-orange-600" />
-                      </div>
-                      <p className="text-3xl font-bold font-serif text-stone-900">{mockStats.citiesCovered}</p>
-                      <p className="text-xs font-semibold text-stone-500 uppercase tracking-widest mt-1">Cities Covered</p>
-                    </div>
-                  </div>
-
-                  {/* Active Volunteers */}
-                  <div className="absolute bottom-[10%] right-[20%] animate-spin-slow-reverse">
-                    <div className="bg-white rounded-2xl p-6 shadow-2xl border border-stone-100 max-w-[180px] hover:scale-110 transition-transform duration-300">
-                      <div className="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center mb-3">
-                        <Users className="w-6 h-6 text-amber-600" />
-                      </div>
-                      <p className="text-3xl font-bold font-serif text-stone-900">{mockStats.activeVolunteers}+</p>
-                      <p className="text-xs font-semibold text-stone-500 uppercase tracking-widest mt-1">Volunteers</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Central Om symbol - static center */}
-                <div className="relative z-10 text-[120px] opacity-10 font-serif select-none pointer-events-none text-saffron-900" aria-hidden="true">
-                  ॐ
-                </div>
-              </div>
-            </div>
-          </div>
-        </Container>
-
-        {/* Bottom wave transition */}
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-cream-50 to-transparent pointer-events-none" aria-hidden="true" />
+        {/* Floating Indicator Dots */}
+        <div className="absolute bottom-6 right-6 z-30 flex gap-2">
+          {heroSlides.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => {
+                setCurrentSlide(idx);
+                startTimer();
+              }}
+              className={cn(
+                "h-2 rounded-full transition-all duration-500",
+                idx === currentSlide ? "w-12 bg-[#7ab800]" : "w-2 bg-white/30 hover:bg-white"
+              )}
+            />
+          ))}
+        </div>
       </section>
 
-      {/* ── SERVICES ── */}
-      <section className="py-20 bg-cream-50 bg-texture">
+      {/* ── ACTION BANNER ── */}
+      <div className="bg-[#7ab800] py-6 shadow-2xl relative z-40 border-b border-[#5b8a00]">
+        <Container className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <h2 className="text-white font-black text-2xl md:text-3xl uppercase tracking-tighter leading-none italic drop-shadow-md">
+            DIGNITY IN DEPARTURE • SACRED RITES FOR ALL
+          </h2>
+          <div className="flex gap-4">
+            <Link href="/report">
+              <Button variant="secondary" className="px-10 py-4 text-sm font-black shadow-lg hover:scale-105 transition-transform">
+                REPORT A CASE
+              </Button>
+            </Link>
+            <Link href="/donate">
+              <Button variant="white" className="px-10 py-4 text-sm font-black shadow-lg hover:scale-105 transition-transform">
+                DONATE NOW
+              </Button>
+            </Link>
+          </div>
+        </Container>
+      </div>
+
+      {/* ── PROGRAMMES (COMPACT) ── */}
+      <section className="py-12 bg-white">
         <Container>
-          <SectionHeader
-            tag="Our Services"
-            title="Comprehensive Humanitarian Services"
-            subtitle="From reporting to the final certificate — we manage every step with care, transparency and dignity."
-          />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {services.map((s) => {
-              const Icon = s.icon;
-              return (
-                <div
-                  key={s.title}
-                  className="bg-white rounded-xl p-6 border border-cream-200 hover:shadow-md transition-shadow duration-300 group"
-                >
-                  <div className={`w-11 h-11 rounded-lg flex items-center justify-center mb-4 ${s.color}`}>
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="font-serif text-lg font-semibold text-stone-800 mb-2">{s.title}</h3>
-                  <p className="text-stone-500 text-sm leading-relaxed">{s.desc}</p>
+          <div className="text-center mb-8">
+            <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-stone-900 leading-none">OUR PROGRAMMES</h2>
+            <div className="w-10 h-1 bg-[#7ab800] mx-auto mt-2" />
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {programmes.map((p) => (
+              <div key={p.title} className="bg-stone-50/50 p-6 rounded-[1.5rem] border border-stone-100 hover:border-[#7ab800]/40 hover:bg-white hover:shadow-xl transition-all duration-500 group flex flex-col items-center text-center">
+                <div className={cn("w-14 h-14 shrink-0 rounded-xl flex items-center justify-center p-4 mb-4 transition-transform group-hover:scale-110 shadow-sm", p.dot)}>
+                  <p.icon className={cn("w-full h-full", p.color)} />
                 </div>
-              );
-            })}
+                <h3 className={cn("text-lg font-black uppercase tracking-tighter mb-2", p.color)}>{p.title}</h3>
+                <p className="text-stone-500 font-medium leading-relaxed tracking-tighter text-sm">{p.desc}</p>
+              </div>
+            ))}
           </div>
         </Container>
       </section>
 
-      {/* ── IMPACT STATS ── */}
-      <section className="py-24 relative overflow-hidden bg-stone-900 border-y border-stone-800">
-        <div className="absolute inset-0">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[300px] opacity-[0.03] text-white font-serif select-none pointer-events-none" aria-hidden="true">
-            ॐ
+      {/* ── IMPACT & REACH ── */}
+      <section className="py-10 bg-[#7ab800] shadow-[inset_0_4px_20px_rgba(0,0,0,0.1)]">
+        <Container>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {[
+              { val: "2,840+", lab: "SACRED RITES COMPLETE" },
+              { val: "38+", lab: "CITIES ACTIVE REACH" },
+              { val: "420+", lab: "MISSION VOLUNTEERS" },
+              { val: "100%", lab: "LEGAL DIGNITY" },
+            ].map((stat) => (
+              <div key={stat.lab} className="text-center text-white p-2">
+                <p className="text-3xl md:text-5xl font-black tracking-tighter mb-0.5">{stat.val}</p>
+                <p className="text-[9px] md:text-[10px] font-black uppercase tracking-widest opacity-90">{stat.lab}</p>
+              </div>
+            ))}
           </div>
-        </div>
+        </Container>
+      </section>
 
-        {/* Subtle decorative elements */}
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-saffron-600/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gold-600/5 rounded-full blur-[80px] translate-y-1/2 -translate-x-1/2" />
+      {/* ── WHERE WE SERVE (CITY HUBS) ── */}
+      <section className="py-12 bg-white">
+        <Container>
+          <div className="flex flex-col md:flex-row items-end justify-between mb-8 gap-6">
+            <div className="max-w-xl">
+              <p className="text-[#7ab800] font-black text-[10px] uppercase tracking-[0.4em] mb-2">OUR LOGISTICAL SCALE</p>
+              <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tighter text-stone-900 leading-none">WHERE WE SERVE</h2>
+            </div>
+            <div className="flex items-center gap-2 text-stone-400 font-black text-[10px] uppercase tracking-widest">
+              <span>38+ CITIES</span>
+              <div className="w-10 h-px bg-stone-200" />
+              <span>NORTHERN BHARAT</span>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            {["KASHI", "HARIDWAR", "PRAYAGRAJ", "RISHIKESH", "DELHI-NCR", "AYODHYA", "MATHURA", "LUCKNOW", "PATNA", "UJJAIN", "GAYA", "AGRA"].map((city) => (
+              <div key={city} className="bg-stone-50 border border-stone-100 p-4 rounded-2xl flex flex-col items-center justify-center group hover:bg-[#7ab800] hover:border-[#7ab800] transition-all duration-500 cursor-default">
+                <p className="text-stone-800 font-black text-[11px] group-hover:text-white transition-colors uppercase">{city}</p>
+                <div className="w-4 h-0.5 bg-stone-200 mt-2 group-hover:bg-white/40 transition-all group-hover:w-8" />
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* ── MISSION GOALS (SACRED PILLARS) ── */}
+      <section className="py-12 bg-stone-50 border-y border-stone-100">
+        <Container>
+          <div className="text-center mb-8">
+            <p className="text-[#7ab800] font-black text-[10px] uppercase tracking-[0.4em] mb-2 leading-none">CORE MISSION</p>
+            <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-stone-900 leading-none">MISSION PILLARS</h2>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 max-w-4xl mx-auto">
+            {sdgs.map((s) => (
+              <div key={s.n} className="group relative cursor-default">
+                <div className={cn("aspect-square clip-path-hexagon flex flex-col items-center justify-center p-4 text-center transition-all duration-500 hover:-translate-y-1 shadow-md hover:shadow-xl", s.c)}>
+                  <s.i className="text-white/60 w-8 h-8 mb-2 group-hover:text-white transition-all" />
+                  <p className="text-white font-black text-[9px] leading-tight uppercase tracking-tighter">{s.t}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* ── STORIES IN MOTION (CAROUSEL) ── */}
+      <section className="py-12 bg-white overflow-hidden">
+        <Container>
+          <div className="text-center mb-10">
+            <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-stone-900 leading-none border-b-4 border-[#7ab800] inline-block pb-1">STORIES IN MOTION</h2>
+          </div>
+
+          <div className="relative group/carousel">
+            <div className="flex gap-4 overflow-x-auto pb-8 scrollbar-hide px-4 -mx-4">
+              {[
+                { img: "/gallery/image1.png", t: "SACRED KASHI RITES" },
+                { img: "/gallery/image2.png", t: "MISSION PRAYAGRAJ" },
+                { img: "/gallery/image3.png", t: "FINAL JOURNEY" },
+                { img: "/gallery/image4.png", t: "AMBULANCE SERVICE" },
+                { img: "/gallery/image5.png", t: "DIGNIFIED FAREWELL" },
+              ].map((story, i) => (
+                <div key={i} className="relative min-w-[280px] md:min-w-[400px] aspect-[16/10] rounded-[2rem] overflow-hidden group shadow-lg">
+                  <img src={story.img} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt={story.t} />
+                  <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/10 transition-all">
+                    <div className="w-16 h-16 rounded-full bg-white/30 backdrop-blur-md flex items-center justify-center group-hover:bg-[#7ab800] transition-all">
+                      <Play className="text-white fill-white ml-1" size={24} />
+                    </div>
+                  </div>
+                  <div className="absolute bottom-5 left-6">
+                    <p className="text-white font-black uppercase text-[10px] tracking-widest">{story.t}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            {/* Indicator for scrolling hint */}
+            <div className="absolute top-1/2 -right-4 -translate-y-1/2 w-12 h-12 bg-white shadow-2xl rounded-full hidden md:flex items-center justify-center text-stone-400 group-hover/carousel:-right-6 transition-all border border-stone-100 italic">
+              <ChevronRight size={24} className="animate-pulse" />
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ── JOIN THE MISSION (CINEMATIC FULL-WIDTH) ── */}
+      <section className="relative py-24 md:py-32 overflow-hidden bg-stone-950">
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/gallery/image4.png"
+            className="w-full h-full object-cover grayscale-[20%] opacity-60"
+            alt="Join the Mission"
+          />
+          {/* Sophisticated gradient: Dark on left for text, transparent on right for image visibility */}
+          <div className="absolute inset-0 bg-gradient-to-r from-stone-950 via-stone-950/60 to-transparent" />
+        </div>
 
         <Container className="relative z-10">
-          <SectionHeader
-            tag="Our Impact"
-            title="Numbers That Reflect Our Commitment"
-            subtitle="Every number represents a real soul who was treated with the highest dignity and respect."
-            className="text-white"
-          />
+          <div className="max-w-xl">
+            <div className="inline-block px-4 py-1.5 rounded-full bg-[#7ab800]/10 border border-[#7ab800]/20 mb-6 backdrop-blur-md">
+              <p className="text-[#7ab800] font-black text-[10px] uppercase tracking-[0.4em] leading-none">MISSION SAATHI PORTAL</p>
+            </div>
+            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter text-white leading-[0.85] mb-8">STAND WITH US <br />IN THE <span className="text-[#7ab800]">FINAL JOURNEY</span></h2>
+            <p className="text-white/80 font-medium text-lg mb-10 leading-snug drop-shadow-lg">Whether you have an hour a week or a lifetime to give, your presence can bring dignity to a soul forgotten by the world. Join our specialized hubs in 38+ cities.</p>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-            {[
-              { label: "Cremations", value: mockStats.totalCremations.toLocaleString() + "+", icon: Flame, color: "text-saffron-500" },
-              { label: "Active Cases", value: mockStats.activeCases.toString(), icon: FileText, color: "text-amber-500" },
-              { label: "Volunteers", value: mockStats.activeVolunteers + "+", icon: Users, color: "text-orange-500" },
-              { label: "Cities", value: mockStats.citiesCovered.toString(), icon: MapPin, color: "text-yellow-500" },
-              { label: "Families Helped", value: mockStats.familiesHelped.toLocaleString() + "+", icon: Heart, color: "text-red-500" },
-              { label: "Donations", value: "₹42.5L+", icon: Award, color: "text-gold-500" },
-            ].map((s) => {
-              const Icon = s.icon;
-              return (
-                <div
-                  key={s.label}
-                  className="group relative flex flex-col items-center p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm transition-all duration-300 hover:bg-white/[0.08] hover:-translate-y-1 hover:border-saffron-500/50"
-                >
-                  <div className={cn("w-12 h-12 rounded-full flex items-center justify-center mb-4 bg-white/5 border border-white/10 group-hover:scale-110 transition-transform duration-300", s.color)}>
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <p className="font-serif text-3xl font-bold bg-white/10 bg-gradient-to-br from-white via-white to-white/60 bg-clip-text text-transparent mb-1">
-                    {s.value}
-                  </p>
-                  <p className="text-stone-400 text-xs font-medium uppercase tracking-widest">{s.label}</p>
-                </div>
-              );
-            })}
+            <div className="flex flex-wrap gap-5">
+              <Link href="/volunteer">
+                <Button variant="primary" className="px-12 py-5 text-sm font-black shadow-[0_20px_40px_rgba(122,184,0,0.3)] hover:-translate-y-1 transition-all">JOIN OUR FORCE</Button>
+              </Link>
+              <Link href="/contact">
+                <Button variant="outline" className="px-12 py-5 text-sm font-black text-white border-white/40 hover:bg-white/10 transition-all backdrop-blur-sm">VIEW OPPORTUNITIES</Button>
+              </Link>
+            </div>
+
+            <div className="mt-12 flex gap-10 border-t border-white/10 pt-10">
+              <div className="flex flex-col">
+                <p className="text-white font-black text-2xl tracking-tighter leading-none mb-1">400+</p>
+                <p className="text-stone-400 font-black text-[9px] uppercase tracking-widest leading-none">ON-GROUND SATHIS</p>
+              </div>
+              <div className="flex flex-col">
+                <p className="text-white font-black text-2xl tracking-tighter leading-none mb-1">24/7</p>
+                <p className="text-stone-400 font-black text-[9px] uppercase tracking-widest leading-none">MISSION SUPPORT</p>
+              </div>
+            </div>
           </div>
         </Container>
       </section>
 
-      {/* ── HOW IT WORKS ── */}
-      <section className="py-20 bg-white">
+      {/* ── URGENT CAMPAIGNS ── */}
+      <section className="py-14 bg-white">
         <Container>
-          <SectionHeader
-            tag="Process"
-            title="How Moksha Seva Works"
-            subtitle="A transparent, compassionate 5-step process from report to certification."
-          />
-          <div className="relative">
-            {/* Connector line */}
-            <div className="hidden md:block absolute top-8 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-saffron-200 via-saffron-400 to-saffron-200" aria-hidden="true" />
-
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-6 relative z-10">
-              {howItWorks.map((step, i) => (
-                <div key={step.step} className="flex flex-col items-center text-center">
-                  <div className="w-16 h-16 rounded-full bg-saffron-600 text-white flex items-center justify-center font-serif text-xl font-bold mb-4 shadow-lg ring-4 ring-cream-100">
-                    {step.step}
+          <div className="text-center mb-10">
+            <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-stone-900 leading-none">URGENT CAMPAIGNS</h2>
+            <p className="text-[#7ab800] font-bold text-xs mt-2 italic uppercase tracking-widest leading-none">Directly Support a Mission</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {campaigns.map((c) => (
+              <div key={c.t} className="flex flex-col group p-2">
+                <div className="relative aspect-[3/4] rounded-[2rem] overflow-hidden mb-6 shadow-2xl transition-transform group-hover:-translate-y-2 duration-500">
+                  <img src={c.img} className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-stone-900 via-stone-900/10 to-transparent flex flex-col justify-end p-8">
+                    <h4 className="text-white font-black text-2xl leading-[0.9] uppercase tracking-tighter mb-4">{c.t}</h4>
+                    <div className="bg-white/10 backdrop-blur-md rounded-full h-1.5 w-full mb-4">
+                      <div className="bg-[#7ab800] h-full rounded-full" style={{ width: c.p }} />
+                    </div>
+                    <div className="flex justify-between text-white font-black text-[10px] uppercase tracking-widest mb-4">
+                      <span>RAISED: {c.raised}</span>
+                      <span>{c.p} COMPLETE</span>
+                    </div>
+                    <Link href="/donate" className="text-white text-[10px] font-black uppercase tracking-widest bg-[#7ab800] px-4 py-2.5 rounded-full w-fit hover:bg-white hover:text-[#7ab800] transition-all">
+                      DONATE NOW
+                    </Link>
                   </div>
-                  <h3 className="font-serif text-base font-semibold text-stone-800 mb-2">{step.title}</h3>
-                  <p className="text-stone-500 text-sm leading-relaxed">{step.desc}</p>
+                </div>
+                <p className="text-stone-500 text-sm font-bold leading-tight px-2 mb-4 line-clamp-2 uppercase tracking-tighter">{c.d}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* ── IN MEMORIAM (LEGACY GIVING) ── */}
+      <section className="py-14 bg-stone-50">
+        <Container>
+          <div className="bg-white rounded-[3rem] p-8 md:p-14 border border-stone-100 shadow-2xl flex flex-col md:flex-row items-center gap-12 border-t-8 border-t-[#7ab800]">
+            <div className="w-full md:w-1/3 aspect-square rounded-[2rem] overflow-hidden rotate-2 shadow-2xl grayscale hover:rotate-0 hover:grayscale-0 transition-all duration-700">
+              <img src="/gallery/image6.png" className="w-full h-full object-cover" alt="Legacy" />
+            </div>
+            <div className="flex-1">
+              <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tighter text-stone-900 leading-none mb-4">LEAVE A LEGACY <br /><span className="text-[#7ab800]">IN THEIR HONOR</span></h2>
+              <p className="text-stone-500 font-medium text-lg leading-snug mb-8">Donate a 'Sacred Kit' in memory of your loved ones. We will perform the rites in their name as a direct tribute to their life.</p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                <div className="flex items-center gap-4 p-4 rounded-2xl bg-stone-50 border border-stone-100 italic">
+                  <Star className="text-orange-500 shrink-0" size={24} />
+                  <p className="text-[10px] font-black uppercase tracking-widest leading-none">Named Tributes</p>
+                </div>
+                <div className="flex items-center gap-4 p-4 rounded-2xl bg-stone-50 border border-stone-100 italic">
+                  <FileText className="text-blue-500 shrink-0" size={24} />
+                  <p className="text-[10px] font-black uppercase tracking-widest leading-none">Digital Certificates</p>
+                </div>
+              </div>
+              <Link href="/donate">
+                <Button variant="secondary" className="px-12 py-5 font-black uppercase tracking-tighter shadow-xl">CREATE A TRIBUTE</Button>
+              </Link>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ── OUR SACRED JOURNEY (COMPACT HORIZONTAL) ── */}
+      <section className="py-12 bg-stone-950 border-y border-stone-800">
+        <Container>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-10">
+            <div className="shrink-0 text-center md:text-left">
+              <p className="text-[#7ab800] font-black text-[10px] uppercase tracking-[0.4em] mb-2 leading-none">THE CHRONICLE</p>
+              <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-white leading-none">OUR SACRED<br className="hidden md:block" /> JOURNEY</h2>
+            </div>
+
+            <div className="flex flex-wrap md:flex-nowrap items-start gap-8 md:gap-12">
+              {timeline.map((item, i) => (
+                <div key={i} className="flex flex-col items-center md:items-start max-w-[160px] group">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-8 h-8 rounded-lg bg-[#7ab800]/20 flex items-center justify-center border border-[#7ab800]/50 group-hover:bg-[#7ab800] transition-all">
+                      <item.icon size={14} className="text-[#7ab800] group-hover:text-white transition-colors" />
+                    </div>
+                    <p className="text-white font-black text-xl tracking-tighter leading-none">{item.year}</p>
+                  </div>
+                  <p className="text-stone-500 font-bold uppercase text-[10px] leading-tight tracking-wider">{item.event}</p>
                 </div>
               ))}
             </div>
           </div>
-          <div className="text-center mt-12">
-            <Link href="/how-it-works">
-              <Button variant="outline">See Full Process</Button>
-            </Link>
-          </div>
         </Container>
       </section>
 
-      {/* ── TRANSPARENCY PREVIEW ── */}
-      <section className="py-20 bg-cream-50">
+      {/* ── TRANSPARENCY (NEW) ── */}
+      <section className="py-14 bg-white border-y border-stone-100">
         <Container>
-          <SectionHeader
-            tag="Transparency"
-            title="Public Cremation Records"
-            subtitle="We maintain a fully public record of every case. Accountability is at our core."
-          />
-          <div className="overflow-x-auto rounded-xl border border-cream-200 bg-white shadow-sm">
-            <table className="w-full text-sm" aria-label="Recent cremation records">
-              <thead>
-                <tr className="bg-saffron-50 border-b border-cream-200">
-                  {["Body ID", "Location Found", "Date Found", "Cremation Date", "Certificate"].map((h) => (
-                    <th key={h} className="text-left px-4 py-3 text-xs font-semibold text-stone-600 uppercase tracking-wide">
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {mockCremationRecords.slice(0, 4).map((rec, idx) => (
-                  <tr key={rec.id} className={idx % 2 === 0 ? "bg-white" : "bg-cream-50"}>
-                    <td className="px-4 py-3 font-mono text-xs text-saffron-700 font-semibold">{rec.bodyId}</td>
-                    <td className="px-4 py-3 text-stone-600">{rec.locationFound}</td>
-                    <td className="px-4 py-3 text-stone-600">{rec.dateFound}</td>
-                    <td className="px-4 py-3 text-stone-600">{rec.cremationDate}</td>
-                    <td className="px-4 py-3">
-                      <span className="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium">
-                        ✓ Issued
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div className="text-center mt-6">
-            <Link href="/transparency">
-              <Button variant="primary">
-                View Full Dashboard <ChevronRight className="w-4 h-4 ml-1" />
-              </Button>
-            </Link>
-          </div>
-        </Container>
-      </section>
-
-      {/* ── VOLUNTEER CTA ── */}
-      <section className="py-16 bg-stone-800">
-        <Container>
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="font-serif text-2xl md:text-3xl font-bold text-white mb-2">
-                Join Our Volunteer Network
-              </h2>
-              <p className="text-stone-400 max-w-xl">
-                We have 412 active volunteers across India. Join us in making a real difference —
-                no special skills required, just compassion.
-              </p>
+              <h2 className="text-4xl font-black uppercase tracking-tighter text-stone-900 leading-[0.85] mb-6">TRANSPARENCY <br /><span className="text-[#7ab800]">IS OUR SANCTITY</span></h2>
+              <p className="text-stone-500 font-medium text-lg leading-snug mb-8 max-w-md">Every rupee donated to Moksha Seva is a sacred trust. We maintain 100% visibility on all our mission operational costs and final rites expenditures.</p>
+              <div className="space-y-4">
+                {[
+                  { l: "Direct Mission Costs", p: "82%" },
+                  { l: "Service Maintenance", p: "12%" },
+                  { l: "Administrative Support", p: "6%" },
+                ].map((stat) => (
+                  <div key={stat.l}>
+                    <div className="flex justify-between font-black uppercase text-[10px] tracking-widest mb-1.5 transform translate-y-0.5">
+                      <span>{stat.l}</span>
+                      <span>{stat.p}</span>
+                    </div>
+                    <div className="bg-stone-100 h-1.5 w-full rounded-full overflow-hidden">
+                      <div className="bg-[#7ab800] h-full rounded-full" style={{ width: stat.p }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-            <Link href="/volunteer" className="flex-shrink-0">
-              <Button size="lg" className="bg-saffron-500 hover:bg-saffron-600 text-white">
-                Register as Volunteer <ArrowRight className="w-4 h-4 ml-2" />
-              </Button>
-            </Link>
+            <div className="bg-stone-50 p-10 rounded-[3rem] border border-stone-100 rotate-1 shadow-2xl">
+              <h3 className="text-xl font-black uppercase tracking-tighter mb-4 text-stone-900">YOUR TRUST MATTERS</h3>
+              <p className="text-stone-500 font-medium mb-6">We are committed to the values of absolute accountability as established by our founding charter.</p>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="p-4 bg-white rounded-2xl shadow-sm border border-stone-100">
+                  <p className="text-[#7ab800] font-black text-2xl tracking-tighter">80G</p>
+                  <p className="text-[8px] font-black uppercase tracking-widest text-stone-400">TAX EXEMPT READY</p>
+                </div>
+                <div className="p-4 bg-white rounded-2xl shadow-sm border border-stone-100">
+                  <p className="text-orange-600 font-black text-2xl tracking-tighter">100%</p>
+                  <p className="text-[8px] font-black uppercase tracking-widest text-stone-400">MISSION FOCUSED</p>
+                </div>
+              </div>
+            </div>
           </div>
         </Container>
       </section>
 
-      {/* ── DONATE CTA ── */}
-      <section className="py-20 bg-gradient-to-b from-cream-50 to-cream-100">
-        <Container size="lg">
-          <div className="text-center mb-10">
-            <SectionHeader
-              tag="Donate"
-              title="Your Contribution Funds Dignity"
-              subtitle="₹500 can fund one complete cremation. Every rupee goes directly to the cause."
-            />
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[
-              { amount: 500, label: "One Cremation", desc: "Covers basic cremation for one person" },
-              { amount: 2000, label: "Family Support", desc: "Cremation + documentation + family help" },
-              { amount: 5000, label: "Full Case Support", desc: "End-to-end case management" },
-              { amount: null, label: "Custom Amount", desc: "Any amount makes a difference" },
-            ].map((d) => (
-              <Link key={d.label} href="/donate">
-                <div className="bg-white border-2 border-cream-200 hover:border-saffron-400 rounded-xl p-5 text-center cursor-pointer transition-all duration-200 hover:shadow-md group">
-                  {d.amount ? (
-                    <p className="font-serif text-2xl font-bold text-saffron-600 mb-1">
-                      {formatCurrency(d.amount)}
-                    </p>
-                  ) : (
-                    <p className="font-serif text-2xl font-bold text-saffron-600 mb-1">₹ ···</p>
-                  )}
-                  <p className="font-medium text-stone-700 text-sm mb-1">{d.label}</p>
-                  <p className="text-stone-500 text-xs leading-relaxed">{d.desc}</p>
-                  <div className="mt-3 text-xs text-saffron-600 font-medium opacity-0 group-hover:opacity-100 transition-opacity">
-                    Donate →
-                  </div>
-                </div>
-              </Link>
+      {/* ── MEDIA RECOGNITION (NEW) ── */}
+      <section className="py-10 bg-white">
+        <Container>
+          <p className="text-center text-stone-400 font-black text-[10px] uppercase tracking-[0.4em] mb-8">IN NATIONAL MEDIA</p>
+          <div className="flex flex-wrap items-center justify-center gap-10 md:gap-20 opacity-30 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-1000">
+            {mediaLogos.map((logo) => (
+              <div key={logo} className="text-xl md:text-2xl font-black uppercase tracking-tighter text-stone-900 border-x border-stone-900/10 px-4">{logo}</div>
             ))}
           </div>
-          <p className="text-center text-stone-500 text-sm mt-6">
-            80G Tax benefit available · Transparent fund utilization · Monthly impact reports
-          </p>
         </Container>
       </section>
-    </>
+
+      {/* ── VOICES OF CHANGE (TESTIMONIALS) ── */}
+      <section className="py-14 bg-stone-900">
+        <Container>
+          <div className="max-w-3xl mx-auto text-center">
+            <div className="mb-6">
+              <p className="text-[#7ab800] font-black text-[10px] uppercase tracking-widest mb-2">WHISPERED VOICES</p>
+              <div className="relative">
+                {testimonialSlides.map((t, i) => (
+                  <div key={i} className={cn("transition-all duration-1000", i === currentTestimonial ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 absolute inset-0")}>
+                    <p className="text-white text-xl md:text-3xl font-black italic tracking-tighter leading-tight mb-6">"{t.quote}"</p>
+                    <p className="text-stone-400 font-bold uppercase text-xs tracking-widest">— {t.author}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="flex justify-center gap-2 mt-10">
+              {testimonialSlides.map((_, i) => (
+                <div key={i} className={cn("h-1 rounded-full transition-all duration-500", i === currentTestimonial ? "w-8 bg-[#7ab800]" : "w-2 bg-white/20")} />
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ── GOVERNMENT PARTNERS ── */}
+      <section className="py-12 bg-stone-50">
+        <Container>
+          <div className="text-center mb-10">
+            <h2 className="text-xl md:text-2xl font-black uppercase tracking-tighter text-stone-400 leading-none underline decoration-stone-200 decoration-1 underline-offset-[10px]">GOVERNMENT & INSTITUTIONAL PARTNERS</h2>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-10 md:gap-20 opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-1000">
+            {govPartners.map((gp) => (
+              <div key={gp.name} className="flex flex-col items-center">
+                <div className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-stone-900 border-b-2 border-stone-900 pb-1">{gp.name}</div>
+                <p className="text-[8px] font-black uppercase tracking-widest mt-2 text-stone-500">{gp.label}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* ── SACRED KNOWLEDGE (FAQ) ── */}
+      <section className="py-14 bg-white border-y border-stone-100">
+        <Container>
+          <div className="max-w-3xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-2xl font-black uppercase tracking-tighter text-stone-900 border-b-4 border-[#7ab800] inline-block pb-1">FREQUENT QUESTIONS</h2>
+            </div>
+            <div className="space-y-4">
+              {[
+                { q: "HOW ARE CASES REPORTED?", a: "Our 24/7 mission helpline receives calls from police departments, hospitals, and kind-hearted citizens." },
+                { q: "ARE TRADITIONAL RITES FOLLOWED?", a: "Yes. Every 'Antyesti' is performed strictly according to sacred Hindu traditions by our staff priests." },
+                { q: "IS THE DONATION TAX-EXEMPT?", a: "Yes, Moksha Seva is a registered entity and all donations are 80G tax-exempted according to regulations." },
+              ].map((faq, i) => (
+                <div key={i} className="p-6 rounded-2xl bg-stone-50 border border-stone-100 hover:border-[#7ab800]/20 hover:bg-white transition-all group cursor-default">
+                  <p className="font-black text-sm uppercase tracking-tighter text-stone-900 mb-2 group-hover:text-[#7ab800] transition-colors">{faq.q}</p>
+                  <p className="text-stone-500 text-sm font-medium leading-relaxed">{faq.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ── FOOTER BAR ── */}
+      <div className="bg-[#1c1917] py-10">
+        <Container className="flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="flex items-center gap-4">
+            <img src="/logo.png" alt="Moksha Seva" className="w-12 h-12 grayscale brightness-200" />
+            <div>
+              <p className="text-white font-black uppercase tracking-tighter text-xl leading-none">Moksha Seva</p>
+              <p className="text-stone-500 font-bold uppercase tracking-widest text-[8px] mt-1.5 italic">Official Mission for Terminal Dignity © 2026</p>
+            </div>
+          </div>
+          <div className="flex gap-4">
+            <Link href="/donate">
+              <Button variant="primary" className="px-10 py-4 font-black uppercase tracking-tighter text-sm shadow-[0_10px_30px_rgba(122,184,0,0.3)]">SEND DONATION</Button>
+            </Link>
+          </div>
+        </Container>
+      </div>
+
+      <style jsx global>{`
+        .clip-path-hexagon {
+          clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+        }
+      `}</style>
+    </div>
+  );
+}
+
+function ChevronRight({ size = 16, className = "" }: { size?: number; className?: string }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="m9 18 6-6-6-6" />
+    </svg>
   );
 }
