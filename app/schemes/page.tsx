@@ -26,7 +26,7 @@ export default function SchemesPage() {
         <Container>
           <div className="mb-8 bg-blue-50 border border-blue-200 rounded-xl p-5">
             <p className="text-blue-800 text-sm">
-              <strong>Need help applying?</strong> Moksha Seva's volunteers assist families in
+              <strong>Need help applying?</strong> Moksha Seva&apos;s volunteers assist families in
               navigating government processes. Contact us at{" "}
               <a href="tel:+911800123456" className="underline font-medium">1800-123-456</a>.
             </p>

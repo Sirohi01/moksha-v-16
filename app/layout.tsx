@@ -5,7 +5,6 @@ import Footer from "@/components/layout/Footer";
 import SocialFloating from "@/components/layout/SocialFloating";
 
 export const metadata: Metadata = {
-  // ... existing metadata
   title: {
     default: "Moksha Seva — Dignity in Departure",
     template: "%s | Moksha Seva",
