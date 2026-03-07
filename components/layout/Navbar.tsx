@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone, Home, Info, Heart, ShieldCheck, Users, Mail, Flame, ChevronDown, BarChart3, Bookmark, FileText, Map, Globe, Video, Megaphone } from "lucide-react";
+import { Menu, X, Phone, Home, Info, Heart, ShieldCheck, Users, Mail, Flame, ChevronDown, BarChart3, Bookmark, FileText, Map, Globe, Video, Megaphone, Target, Anchor, Tent, BookOpen } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Button from "@/components/ui/Button";
 import Image from "next/image";
@@ -20,11 +20,22 @@ const navLinks = [
     ]
   },
   {
+    label: "Campaigns",
+    icon: Target,
+    subLinks: [
+      { href: "/campaigns/dignity-for-all", label: "Dignity for All", icon: Heart },
+      { href: "/campaigns/adopt-a-city", label: "Adopt a City", icon: Globe },
+      { href: "/campaigns/sacred-river", label: "The Sacred River", icon: Anchor },
+      { href: "/campaigns/home-for-saathis", label: "Saathi Shelter", icon: Tent },
+    ]
+  },
+  {
     label: "Trust",
     icon: ShieldCheck,
     subLinks: [
       { href: "/transparency", label: "Transparency Dashboard", icon: BarChart3 },
       { href: "/compliance", label: "Audit & Compliance", icon: ShieldCheck },
+      { href: "/schemes", label: "Government Schemes", icon: BookOpen },
       { href: "/board", label: "Our Board", icon: Users },
       { href: "/about", label: "About Us", icon: Info },
     ]
@@ -152,15 +163,7 @@ export default function Navbar() {
 
           {/* Contact & Donate Buttons */}
           <div className="hidden lg:flex items-center gap-5">
-            <a href="tel:+911800123456" className="flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-lg bg-[#7ab800]/10 flex items-center justify-center group-hover:bg-[#7ab800] transition-all">
-                <Phone className="w-3.5 h-3.5 text-[#7ab800] group-hover:text-white transition-colors" />
-              </div>
-              <div className="flex flex-col text-left">
-                <span className="text-[7px] text-stone-400 font-black uppercase tracking-widest leading-none mb-0.5">HELPLINE 24/7</span>
-                <span className="text-[11px] font-black text-[#1c1917] tracking-tighter leading-none">1800-123-456</span>
-              </div>
-            </a>
+
             <Link href="/donate">
               <Button size="sm" className="px-5 py-2.5 text-[10px] font-black uppercase tracking-widest bg-[#7ab800] shadow-lg shadow-[#7ab800]/10">
                 DONATE

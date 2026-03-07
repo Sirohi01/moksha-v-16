@@ -1,102 +1,90 @@
 import Link from "next/link";
-import { Flame, Phone, Mail, MapPin, Heart } from "lucide-react";
+import { Flame, Phone, Mail, MapPin, Heart, Facebook, Twitter, Instagram, Youtube, ArrowUpRight } from "lucide-react";
+import { Container } from "@/components/ui/Elements";
 
 const footerLinks = {
   Mission: [
-    { label: "How It Works", href: "/how-it-works" },
+    { label: "Our Story", href: "/about" },
     { label: "Cremation Services", href: "/services" },
-    { label: "Our Reach", href: "/our-reach" },
-    { label: "About Our Force", href: "/about" },
-    { label: "Board & Advisors", href: "/board" },
+    { label: "The Reach", href: "/our-reach" },
+    { label: "Transparency", href: "/transparency" },
   ],
-  Action: [
-    { label: "Report a Case", href: "/report" },
-    { label: "Saathi Portal", href: "/volunteer" },
-    { label: "Donate Now", href: "/donate" },
-    { label: "Corporate CSR", href: "/corporate" },
-    { label: "Contact Us", href: "/contact" },
+  Engagement: [
+    { label: "Report a Body", href: "/report" },
+    { label: "Volunteer Portal", href: "/volunteer" },
+    { label: "Stories of Change", href: "/stories" },
+    { label: "Remembrance Wall", href: "/remembrance" },
   ],
   Legacy: [
-    { label: "Remembrance Wall", href: "/remembrance" },
+    { label: "Donate Now", href: "/donate" },
     { label: "Legacy Giving", href: "/legacy-giving" },
     { label: "Sponsor a Tribute", href: "/tribute" },
-    { label: "Stories of Change", href: "/stories" },
     { label: "Documentaries", href: "/documentaries" },
   ],
   Trust: [
-    { label: "Transparency Dashboard", href: "/transparency" },
     { label: "Audit & Compliance", href: "/compliance" },
-    { label: "Government Schemes", href: "/schemes" },
+    { label: "Govt. Schemes", href: "/schemes" },
     { label: "Press Room", href: "/press" },
-    { label: "FAQ", href: "/faq" },
+    { label: "Contact Us", href: "/contact" },
   ],
 };
 
 export default function Footer() {
   return (
-    <footer className="bg-stone-900 text-stone-300">
-      {/* Top CTA bar */}
-      <div className="bg-saffron-700 py-5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-white font-medium text-sm">
-            Found an unclaimed body? Report immediately and we&apos;ll respond within 24 hours.
-          </p>
-          <Link
-            href="/report"
-            className="bg-white text-saffron-700 px-5 py-2 rounded-lg text-sm font-semibold hover:bg-cream-100 transition-colors whitespace-nowrap"
-          >
-            Report Now →
-          </Link>
-        </div>
+    <footer className="bg-[#0a0a0a] text-stone-300 border-t border-white/5">
+      {/* 24/7 Response Bar - Tightened */}
+      <div className="bg-red-600/5 border-b border-white/5 py-3 relative group">
+        <Container>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-1.5 h-1.5 rounded-full bg-red-600 animate-pulse shadow-[0_0_8px_rgba(220,38,38,0.4)]" />
+              <p className="text-stone-400 font-black text-[9px] uppercase tracking-[0.3em] leading-none">EMERGENCY STATUS: 24/7 ACTIVE RESPONSE</p>
+            </div>
+            <Link href="/report" className="text-white font-black text-[9px] uppercase tracking-widest hover:text-red-500 transition-all flex items-center gap-2">
+              REPORT UNCLAIMED BODY <ArrowUpRight size={12} />
+            </Link>
+          </div>
+        </Container>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10">
-          {/* Brand */}
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-4 mb-6">
-              {/* <div className="relative w-14 h-14 overflow-hidden bg-white/5 rounded-2xl p-2 border border-white/10">
-                <img
-                  src="/logo.png"
-                  alt="Moksha Seva Logo"
-                  className="w-full h-full object-contain grayscale invert opacity-80"
-                />
-              </div> */}
-              <div>
-                <span className="font-sans text-2xl font-black text-white leading-none block tracking-tighter uppercase">Moksha Seva</span>
-                <span className="text-[10px] text-[#7ab800] font-black uppercase tracking-[0.3em] mt-1 block">Liberation Through Service</span>
-              </div>
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 pb-10">
+        {/* Main Grid - Reduced gaps */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 lg:gap-8 lg:items-start text-left">
+          {/* Brand Column - More compact */}
+          <div className="lg:col-span-2 lg:pr-10">
+            <div className="mb-8">
+              <span className="font-serif text-3xl font-bold text-white leading-none block tracking-tight mb-2 italic">Moksha Seva</span>
+              <span className="text-[9px] text-[#7ab800] font-black uppercase tracking-[0.4em] block leading-none">THE FINAL DIGNITY</span>
             </div>
-            <p className="text-stone-400 text-sm font-medium leading-relaxed mb-8 max-w-sm">
-              An official mission providing the last rites of dignity for the unclaimed, the homeless,
-              and those forgotten by society. Operating with absolute transparency and devotion.
+            <p className="text-stone-400 text-sm leading-relaxed mb-8 font-medium max-w-xs">
+              A world-class humanitarian force dedicated to the restoration of dignity for the forgotten dead.
+              Powered by devotion and the vision of a society where no one departs alone.
             </p>
-            <div className="space-y-2 text-sm">
-              <a href="tel:+911800123456" className="flex items-center gap-2 text-stone-400 hover:text-saffron-400">
-                <Phone className="w-4 h-4" />
-                <span>1800-123-456 (Toll Free)</span>
+            <div className="space-y-4">
+              <a href="tel:1800123456" className="flex items-center gap-4 text-stone-300 hover:text-[#7ab800] transition-all group/call">
+                <Phone size={14} className="text-[#7ab800]" />
+                <span className="text-xs font-black tracking-[0.2em] font-mono">1800-123-456</span>
               </a>
-              <a href="mailto:info@mokshaseva.org" className="flex items-center gap-2 text-stone-400 hover:text-saffron-400">
-                <Mail className="w-4 h-4" />
-                <span>info@mokshaseva.org</span>
+              <a href="mailto:info@mokshaseva.org" className="flex items-center gap-4 text-stone-300 hover:text-[#7ab800] transition-all group/mail">
+                <Mail size={14} className="text-[#7ab800]" />
+                <span className="text-xs font-black tracking-[0.2em] lowercase font-mono">info@mokshaseva.org</span>
               </a>
-              <div className="flex items-center gap-2 text-stone-400">
-                <MapPin className="w-4 h-4 flex-shrink-0" />
-                <span>Mohan Nagar, Ghaziabad, Uttar Pradesh, India</span>
-              </div>
             </div>
           </div>
 
-          {/* Links */}
+          {/* Links Columns - Spacing fixed */}
           {Object.entries(footerLinks).map(([category, links]) => (
-            <div key={category}>
-              <h4 className="text-white font-semibold text-sm mb-4">{category}</h4>
-              <ul className="space-y-2">
+            <div key={category} className="lg:col-span-1">
+              <h4 className="text-white font-black text-[10px] uppercase tracking-[0.25em] mb-8 relative">
+                {category}
+                <span className="absolute -bottom-2.5 left-0 w-3 h-[1.5px] bg-[#7ab800]/60" />
+              </h4>
+              <ul className="space-y-3.5">
                 {links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-stone-400 hover:text-saffron-400 text-sm transition-colors"
+                      className="text-stone-400 hover:text-white text-sm font-semibold transition-all hover:translate-x-1 inline-block"
                     >
                       {link.label}
                     </Link>
@@ -107,13 +95,29 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="border-t border-stone-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-stone-500 text-xs">
-            © {new Date().getFullYear()} encodency. Registered NGO — 12A & 80G certified.
-          </p>
-          <p className="text-stone-500 text-xs flex items-center gap-1">
-            Made with <Heart className="w-3 h-3 text-saffron-500 fill-saffron-500" /> for humanity
-          </p>
+        {/* Deep Bottom Bar - Tightened margin */}
+        <div className="mt-16 pt-8 border-t border-white/5 flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div className="flex flex-col md:flex-row items-center gap-8">
+            <div className="flex items-center gap-3 px-4 py-1.5 bg-white/5 rounded-full border border-white/10">
+              <div className="w-1.5 h-1.5 rounded-full bg-[#7ab800] animate-pulse" />
+              <p className="text-[9px] font-black uppercase tracking-[0.2em] text-[#7ab800]">MISSION SCALE: 12+ CITIES ACTIVE</p>
+            </div>
+            <p className="text-stone-500 text-[9px] font-black uppercase tracking-[0.2em]">
+              © {new Date().getFullYear()} MOKSHA SEVA
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-8">
+            <Link href="/compliance" className="text-stone-500 hover:text-white text-[9px] font-black uppercase tracking-[0.15em] transition-colors">TAX EXEMPT (80G)</Link>
+            <Link href="/privacy" className="text-stone-500 hover:text-white text-[9px] font-black uppercase tracking-[0.15em] transition-colors">Privacy Policy</Link>
+            <div className="flex items-center gap-6 ml-2">
+              {[Facebook, Twitter, Instagram, Youtube].map((Icon, i) => (
+                <a key={i} href="#" className="text-stone-600 hover:text-white transition-all transform hover:-translate-y-1">
+                  <Icon size={16} />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </footer>
