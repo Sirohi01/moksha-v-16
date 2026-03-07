@@ -2,7 +2,7 @@
 import React from "react";
 import { Container } from "@/components/ui/Elements";
 import { Tent, ShieldCheck, Mail, Phone, ChevronRight, Heart, Home, HeartPulse } from "lucide-react";
-import Button from "@/components/ui/Button";
+
 
 export default function SaathiShelterPage() {
     return (
@@ -21,7 +21,7 @@ export default function SaathiShelterPage() {
                             Our Saathis give everything to the mission. It&apos;s time we provide them
                             with a home, mental health support, and a safety net for their families.
                         </p>
-                        <Button className="px-12 py-5 bg-[#7ab800] text-white">DONATE TO THE SHELTER FUND</Button>
+
                     </div>
                 </Container>
             </section>

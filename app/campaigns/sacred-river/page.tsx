@@ -2,7 +2,7 @@
 import React from "react";
 import { Container } from "@/components/ui/Elements";
 import { Anchor, ShieldCheck, Mail, Phone, ChevronRight, Droplets, Waves, Flower } from "lucide-react";
-import Button from "@/components/ui/Button";
+
 
 export default function SacredRiverPage() {
     return (
@@ -20,7 +20,7 @@ export default function SacredRiverPage() {
                         Protecting the life of our rivers while honoring the life of our ancestors.
                         Eco-friendly ash immersion and river cleaning initiatives.
                     </p>
-                    <Button className="px-12 py-5 bg-blue-600 text-white hover:bg-blue-700 transition-all font-black text-sm tracking-widest rounded-full shadow-2xl shadow-blue-600/20">SUPPORT ECO-RITES</Button>
+
                 </Container>
             </section>
 

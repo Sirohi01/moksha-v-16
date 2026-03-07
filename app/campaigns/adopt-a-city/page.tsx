@@ -2,7 +2,6 @@
 import React from "react";
 import { Container } from "@/components/ui/Elements";
 import { Globe, ShieldCheck, Mail, Phone, ChevronRight, MapPin, Building, Truck } from "lucide-react";
-import Button from "@/components/ui/Button";
 
 export default function AdoptACityPage() {
     return (
@@ -20,7 +19,6 @@ export default function AdoptACityPage() {
                         An institutional scale initiative for corporations and visionaries to own the
                         entire lifecycle of dignity within a specific geographic region.
                     </p>
-                    <Button className="px-12 py-5 bg-white text-stone-900 shadow-[0_20px_50px_rgba(255,255,255,0.1)]">REQUEST PARTNERSHIP DECK</Button>
                 </Container>
             </section>
 
