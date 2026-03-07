@@ -111,27 +111,27 @@ export default function Navbar() {
                   <Link
                     href={link.href}
                     className={cn(
-                      "px-3 py-2 text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-2 rounded-lg",
+                      "px-3 py-2 text-[13px] font-black uppercase tracking-widest transition-all flex items-center gap-2 rounded-lg",
                       pathname === link.href
                         ? "text-[#7ab800] bg-[#7ab800]/5"
                         : "text-stone-700 hover:text-[#7ab800] hover:bg-stone-50"
                     )}
                   >
-                    <link.icon className={cn("w-3.5 h-3.5 outline-none", pathname === link.href ? "text-[#7ab800]" : "text-stone-400 opacity-60")} />
+                    <link.icon className={cn("w-4 h-4 outline-none", pathname === link.href ? "text-[#7ab800]" : "text-stone-400 opacity-60")} />
                     {link.label}
                   </Link>
                 ) : (
                   <button
                     className={cn(
-                      "px-3 py-2 text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-2 rounded-lg cursor-default",
+                      "px-3 py-2 text-[13px] font-black uppercase tracking-widest transition-all flex items-center gap-2 rounded-lg cursor-default",
                       link.subLinks?.some(sub => sub.href === pathname)
                         ? "text-[#7ab800]"
                         : "text-stone-700 group-hover:text-[#7ab800]"
                     )}
                   >
-                    <link.icon className={cn("w-3.5 h-3.5", link.subLinks?.some(sub => sub.href === pathname) ? "text-[#7ab800]" : "text-stone-400 opacity-60 group-hover:opacity-100")} />
+                    <link.icon className={cn("w-4 h-4", link.subLinks?.some(sub => sub.href === pathname) ? "text-[#7ab800]" : "text-stone-400 opacity-60 group-hover:opacity-100")} />
                     {link.label}
-                    <ChevronDown className="w-3 h-3 opacity-40 group-hover:rotate-180 transition-transform duration-300" />
+                    <ChevronDown className="w-3.5 h-3.5 opacity-40 group-hover:rotate-180 transition-transform duration-300" />
                   </button>
                 )}
 
@@ -151,7 +151,7 @@ export default function Navbar() {
                           )}
                         >
                           <sub.icon className="w-4 h-4 opacity-70" />
-                          <span className="text-[11px] font-black uppercase tracking-widest leading-none">{sub.label}</span>
+                          <span className="text-[13px] font-black uppercase tracking-widest leading-none">{sub.label}</span>
                         </Link>
                       ))}
                     </div>
@@ -165,7 +165,7 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center gap-5">
 
             <Link href="/donate">
-              <Button size="sm" className="px-5 py-2.5 text-[10px] font-black uppercase tracking-widest bg-[#7ab800] shadow-lg shadow-[#7ab800]/10">
+              <Button size="sm" className="px-5 py-2.5 text-[13px] font-black uppercase tracking-widest bg-[#7ab800] shadow-lg shadow-[#7ab800]/10">
                 DONATE
               </Button>
             </Link>
