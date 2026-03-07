@@ -1,7 +1,8 @@
 "use client";
 import React from "react";
 import { Container } from "@/components/ui/Elements";
-import { Tent, ShieldCheck, Mail, Phone, ChevronRight, Heart, Home, HeartPulse } from "lucide-react";
+import { Heart, ShieldCheck, Mail, Phone, ChevronRight, Tent, Home, Users, HeartPulse } from "lucide-react";
+import Image from "next/image";
 
 
 export default function SaathiShelterPage() {
@@ -10,8 +11,14 @@ export default function SaathiShelterPage() {
             {/* Hero Section */}
             <section className="bg-stone-900 text-white py-32 relative overflow-hidden">
                 <div className="absolute inset-0 opacity-100">
-                    <img src="/gallery/gallery_volunteer_meeting_1772862633347.png" alt="Volunteer Meeting" className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-stone-900/50" />
+                    <Image
+                        src="/gallery/gallery_volunteer_meeting_1772862633347.png"
+                        alt="Saathi Shelter Fund"
+                        fill
+                        className="object-cover"
+                        priority
+                    />
+                    <div className="absolute inset-0 bg-stone-900/60" />
                 </div>
                 <Container className="relative z-10">
                     <div className="max-w-2xl">

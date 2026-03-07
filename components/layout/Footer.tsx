@@ -6,27 +6,26 @@ const footerLinks = {
   Mission: [
     { label: "Our Story", href: "/about" },
     { label: "Cremation Services", href: "/services" },
-    { label: "The Reach", href: "/our-reach" },
+    { label: "The Journal", href: "/journal" },
     { label: "Transparency", href: "/transparency" },
   ],
-  Engagement: [
-    { label: "Report a Body", href: "/report" },
-    { label: "Volunteer Portal", href: "/volunteer" },
+  Force: [
+    { label: "Saathi Portal", href: "/volunteer" },
+    { label: "Meet the Saathis", icon: "user", href: "/saathis" },
+    { label: "Institutional Partners", href: "/partners" },
     { label: "Stories of Change", href: "/stories" },
-    { label: "Remembrance Wall", href: "/remembrance" },
   ],
   Legacy: [
     { label: "Donate Now", href: "/donate" },
+    { label: "In Memory Of", href: "/tribute" },
+    { label: "Remembrance Wall", href: "/remembrance" },
     { label: "Legacy Giving", href: "/legacy-giving" },
-    { label: "Sponsor a Tribute", href: "/tribute" },
-    { label: "Documentaries", href: "/documentaries" },
   ],
   Trust: [
+    { label: "Impact Report 2024", href: "/impact" },
+    { label: "Legal & Privacy", href: "/legal" },
     { label: "Audit & Compliance", href: "/compliance" },
-    { label: "Govt. Schemes", href: "/schemes" },
-    { label: "Press Room", href: "/press" },
-    { label: "FAQ & Support", href: "/faq" },
-    { label: "Contact Us", href: "/contact" },
+    { label: "FAQ & Support", href: "/help" },
   ],
 };
 

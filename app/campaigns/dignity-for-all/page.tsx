@@ -2,6 +2,7 @@
 import React from "react";
 import { Container } from "@/components/ui/Elements";
 import { Heart, ShieldCheck, Mail, Phone, ChevronRight, Activity, Users, Globe } from "lucide-react";
+import Image from "next/image";
 import Button from "@/components/ui/Button";
 
 export default function DignityForAllPage() {
@@ -10,7 +11,13 @@ export default function DignityForAllPage() {
             {/* Hero Section */}
             <section className="bg-stone-900 text-white py-32 relative overflow-hidden">
                 <div className="absolute inset-0 opacity-100">
-                    <img src="/gallery/gallery_peaceful_departure_1772861335733.png" alt="Dignity in Departure" className="w-full h-full object-cover" />
+                    <Image
+                        src="/gallery/gallery_peaceful_departure_1772861335733.png"
+                        alt="Dignity in Departure"
+                        fill
+                        className="object-cover"
+                        priority
+                    />
                     <div className="absolute inset-0 bg-stone-900/40" />
                 </div>
                 <Container className="relative z-10">

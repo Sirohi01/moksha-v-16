@@ -2,6 +2,7 @@
 import React from "react";
 import { Container } from "@/components/ui/Elements";
 import { Globe, ShieldCheck, Mail, Phone, ChevronRight, MapPin, Building, Truck } from "lucide-react";
+import Image from "next/image";
 
 export default function AdoptACityPage() {
     return (
@@ -9,7 +10,13 @@ export default function AdoptACityPage() {
             {/* Hero Section */}
             <section className="bg-stone-900 text-white py-32 relative overflow-hidden text-center">
                 <div className="absolute inset-0 opacity-100">
-                    <img src="/gallery/gallery_ambulance_unit_1772862517482.png" alt="Ambulance Response Unit" className="w-full h-full object-cover" />
+                    <Image
+                        src="/gallery/gallery_ambulance_unit_1772862517482.png"
+                        alt="Ambulance Response Unit"
+                        fill
+                        className="object-cover"
+                        priority
+                    />
                     <div className="absolute inset-0 bg-stone-900/50" />
                 </div>
                 <Container className="relative z-10">
