@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import { Container } from "@/components/ui/Elements";
 import { Heart, ShieldCheck, Mail, Phone, ChevronRight, Flower, Scale, Banknote } from "lucide-react";
 import Button from "@/components/ui/Button";
@@ -47,9 +48,11 @@ export default function LegacyGivingPage() {
                                     {option.desc}
                                 </p>
 
-                                <button className="flex items-center gap-4 px-10 py-4 rounded-full bg-stone-50 text-[11px] font-black uppercase tracking-widest text-[#7ab800] hover:bg-[#7ab800] hover:text-white transition-all group-hover:bg-[#7ab800]/5 group-hover:text-[#7ab800]">
-                                    REQUEST INFO PACK <ChevronRight size={14} />
-                                </button>
+                                <Link href="/legacy-giving/request-info">
+                                    <button className="flex items-center gap-4 px-10 py-4 rounded-full bg-stone-50 text-[11px] font-black uppercase tracking-widest text-[#7ab800] hover:bg-[#7ab800] hover:text-white transition-all group-hover:bg-[#7ab800]/5 group-hover:text-[#7ab800]">
+                                        REQUEST INFO PACK <ChevronRight size={14} />
+                                    </button>
+                                </Link>
                             </div>
                         ))}
                     </div>
@@ -70,8 +73,12 @@ export default function LegacyGivingPage() {
                             Be the light for the generations you will never see.
                         </p>
                         <div className="flex flex-wrap gap-4 justify-center">
-                            <button className="bg-stone-900 text-white px-10 py-5 rounded-full text-[12px] font-black uppercase tracking-widest shadow-2xl shadow-stone-900/10 hover:bg-stone-800 transition-all">TALK TO OUR FOUNDER</button>
-                            <button className="bg-white text-[#7ab800] px-10 py-5 rounded-full text-[12px] font-black uppercase tracking-widest shadow-2xl transition-all">DAWN OF THE SECOND CENTURY PDF</button>
+                            <Link href="/contact">
+                                <button className="bg-stone-900 text-white px-10 py-5 rounded-full text-[12px] font-black uppercase tracking-widest shadow-2xl shadow-stone-900/10 hover:bg-stone-800 transition-all">TALK TO OUR FOUNDER</button>
+                            </Link>
+                            <Link href="/legacy-giving/request-info">
+                                <button className="bg-white text-[#7ab800] px-10 py-5 rounded-full text-[12px] font-black uppercase tracking-widest shadow-2xl transition-all hover:bg-stone-50">DAWN OF THE SECOND CENTURY PDF</button>
+                            </Link>
                         </div>
                     </div>
                 </Container>

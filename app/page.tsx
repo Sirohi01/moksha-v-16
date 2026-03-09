@@ -538,7 +538,6 @@ export default function HomePage() {
       <div className="bg-[#1c1917] py-10">
         <Container className="flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex items-center gap-4">
-            <img src="/logo.png" alt="Moksha Seva" className="w-12 h-12 grayscale brightness-200" />
             <div>
               <p className="text-white font-black uppercase tracking-tighter text-xl leading-none">Moksha Seva</p>
               <p className="text-stone-500 font-bold uppercase tracking-widest text-[8px] mt-1.5 italic">Official Mission for Terminal Dignity © 2026</p>

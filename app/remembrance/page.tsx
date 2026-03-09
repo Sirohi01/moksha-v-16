@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import { Container } from "@/components/ui/Elements";
 import { Bookmark, Heart, Flame, ShieldCheck, Mail, Phone, ChevronRight, Flower, Search } from "lucide-react";
 import Button from "@/components/ui/Button";
@@ -66,9 +67,11 @@ export default function RemembrancePage() {
                                         <Flower size={16} />
                                         <p className="text-[10px] font-black uppercase tracking-widest leading-none">Offer a Flower</p>
                                     </div>
-                                    <button className="flex items-center gap-4 px-6 py-2.5 rounded-full bg-stone-50 text-[10px] font-black uppercase tracking-widest text-[#7ab800] hover:bg-[#7ab800] hover:text-white transition-all group-hover:bg-[#7ab800]/5 group-hover:text-[#7ab800]">
-                                        VIEW CASE <ChevronRight size={14} />
-                                    </button>
+                                    <Link href="/database">
+                                        <button className="flex items-center gap-4 px-6 py-2.5 rounded-full bg-stone-50 text-[10px] font-black uppercase tracking-widest text-[#7ab800] hover:bg-[#7ab800] hover:text-white transition-all group-hover:bg-[#7ab800]/5 group-hover:text-[#7ab800]">
+                                            VIEW CASE <ChevronRight size={14} />
+                                        </button>
+                                    </Link>
                                 </div>
                             </div>
                         ))}
@@ -78,9 +81,11 @@ export default function RemembrancePage() {
                             <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl opacity-50" />
                             <h3 className="text-4xl font-black uppercase tracking-tighter mb-4 leading-none text-white">8,500+</h3>
                             <p className="text-white/80 font-black text-[10px] uppercase tracking-widest mb-8">SOULS REMEMBERED ON THIS WALL</p>
-                            <Button className="w-full bg-stone-900 border border-transparent text-white font-black py-4 hover:bg-stone-800 hover:shadow-[0_20px_40px_rgba(0,0,0,0.2)]">
-                                SPONSOR A TRIBUTE
-                            </Button>
+                            <Link href="/donate">
+                                <Button className="w-full bg-stone-900 border border-transparent text-white font-black py-4 hover:bg-stone-800 hover:shadow-[0_20px_40px_rgba(0,0,0,0.2)]">
+                                    SPONSOR A TRIBUTE
+                                </Button>
+                            </Link>
                         </div>
                     </div>
                 </Container>
@@ -100,8 +105,12 @@ export default function RemembrancePage() {
                             that even those who left this world with nothing, leave it with a memory.
                         </p>
                         <div className="flex flex-wrap gap-4 justify-center">
-                            <button className="bg-stone-900 text-white px-10 py-5 rounded-full text-[12px] font-black uppercase tracking-widest shadow-2xl shadow-stone-900/10 hover:bg-stone-800 transition-all">LEAVE A TRIBUTE</button>
-                            <button className="bg-white border border-stone-200 text-[#7ab800] px-10 py-5 rounded-full text-[12px] font-black uppercase tracking-widest hover:border-[#7ab800] transition-all">OUR MISSION STORY</button>
+                            <Link href="/donate">
+                                <button className="bg-stone-900 text-white px-10 py-5 rounded-full text-[12px] font-black uppercase tracking-widest shadow-2xl shadow-stone-900/10 hover:bg-stone-800 transition-all">LEAVE A TRIBUTE</button>
+                            </Link>
+                            <Link href="/how-it-works">
+                                <button className="bg-white border border-stone-200 text-[#7ab800] px-10 py-5 rounded-full text-[12px] font-black uppercase tracking-widest hover:border-[#7ab800] transition-all">OUR MISSION STORY</button>
+                            </Link>
                         </div>
                     </div>
                 </Container>

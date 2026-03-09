@@ -1,10 +1,46 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import { Container } from "@/components/ui/Elements";
-import { BookOpen, ShieldCheck, Mail, Phone, ChevronRight, Scale, Gavel, HelpCircle } from "lucide-react";
+import { BookOpen, ShieldCheck, Mail, Phone, ChevronRight, Scale, Gavel, HelpCircle, X, User, FileText } from "lucide-react";
 import Button from "@/components/ui/Button";
 
 export default function SchemesPage() {
+  const [selectedScheme, setSelectedScheme] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    address: "",
+    schemeName: "",
+    message: ""
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+    // Backend API call would go here
+  };
+
+  const openForm = (schemeTitle: string) => {
+    setSelectedScheme(schemeTitle);
+    setForm({ ...form, schemeName: schemeTitle });
+    setSubmitted(false);
+  };
+
+  const closeForm = () => {
+    setSelectedScheme(null);
+    setForm({
+      name: "",
+      email: "",
+      phone: "",
+      address: "",
+      schemeName: "",
+      message: ""
+    });
+    setSubmitted(false);
+  };
+
   const schemes = [
     {
       title: "Family Pension Scheme",
@@ -86,7 +122,10 @@ export default function SchemesPage() {
                     </div>
                   </div>
 
-                  <button className="flex items-center gap-4 mt-12 text-[10px] font-black uppercase tracking-widest text-[#7ab800] hover:text-[#5b8a00] transition-colors">
+                  <button 
+                    onClick={() => openForm(scheme.title)}
+                    className="flex items-center gap-4 mt-12 text-[10px] font-black uppercase tracking-widest text-[#7ab800] hover:text-[#5b8a00] transition-colors"
+                  >
                     Request Assistance for this Scheme <ChevronRight size={14} />
                   </button>
                 </div>
@@ -148,6 +187,162 @@ export default function SchemesPage() {
           </div>
         </Container>
       </section>
+
+      {/* Form Modal */}
+      {selectedScheme && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[2000] flex items-center justify-center p-4" onClick={closeForm}>
+          <div className="bg-white rounded-[3rem] max-w-2xl w-full max-h-[85vh] shadow-2xl relative flex flex-col" onClick={(e) => e.stopPropagation()}>
+            {/* Close Button - Fixed at top */}
+            <button
+              onClick={closeForm}
+              className="absolute top-6 right-6 w-12 h-12 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center transition-all z-20 shadow-lg"
+            >
+              <X size={20} className="text-stone-600" />
+            </button>
+
+            {/* Scrollable Content */}
+            <div className="overflow-y-auto flex-1 custom-scrollbar">
+              {submitted ? (
+              // Success State
+              <div className="p-12 md:p-16 text-center">
+                <div className="w-24 h-24 rounded-full bg-[#7ab800] flex items-center justify-center mx-auto mb-8">
+                  <ShieldCheck className="text-white" size={48} />
+                </div>
+                <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tighter text-stone-900 mb-6 leading-none">REQUEST RECEIVED!</h2>
+                <p className="text-stone-600 font-medium text-lg leading-relaxed mb-8">
+                  Thank you for reaching out. Our schemes assistance team will contact you within 24 hours to help you with the application process.
+                </p>
+                <div className="flex flex-wrap gap-4 justify-center">
+                  <Button onClick={closeForm} className="bg-stone-900 text-white px-10 py-5 font-black uppercase tracking-widest">
+                    CLOSE
+                  </Button>
+                  <button 
+                    onClick={() => setSubmitted(false)} 
+                    className="bg-white border-2 border-stone-200 text-stone-900 px-10 py-5 rounded-full font-black uppercase tracking-widest text-[12px] hover:border-[#7ab800] transition-all"
+                  >
+                    SUBMIT ANOTHER REQUEST
+                  </button>
+                </div>
+              </div>
+            ) : (
+              // Form State
+              <div className="p-8 md:p-12">
+                <div className="mb-8">
+                  <div className="inline-block px-4 py-1.5 rounded-full bg-[#7ab800]/10 border border-[#7ab800]/20 mb-4">
+                    <p className="text-[#7ab800] font-black text-[10px] uppercase tracking-[0.4em] leading-none">SCHEME ASSISTANCE</p>
+                  </div>
+                  <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-stone-900 mb-4 leading-none">
+                    REQUEST HELP FOR<br />
+                    <span className="text-[#7ab800]">{selectedScheme}</span>
+                  </h2>
+                  <p className="text-stone-500 font-medium leading-relaxed">
+                    Fill in your details and our team will guide you through the entire application process.
+                  </p>
+                </div>
+
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div>
+                    <label className="block text-stone-700 font-black text-[10px] uppercase tracking-widest mb-2">FULL NAME *</label>
+                    <input
+                      type="text"
+                      required
+                      value={form.name}
+                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      className="w-full px-6 py-4 rounded-xl border-2 border-stone-200 focus:border-[#7ab800] focus:ring-4 focus:ring-[#7ab800]/10 outline-none transition-all font-medium"
+                      placeholder="Enter your full name"
+                    />
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-stone-700 font-black text-[10px] uppercase tracking-widest mb-2">EMAIL ADDRESS *</label>
+                      <input
+                        type="email"
+                        required
+                        value={form.email}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                        className="w-full px-6 py-4 rounded-xl border-2 border-stone-200 focus:border-[#7ab800] focus:ring-4 focus:ring-[#7ab800]/10 outline-none transition-all font-medium"
+                        placeholder="your.email@example.com"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-stone-700 font-black text-[10px] uppercase tracking-widest mb-2">PHONE NUMBER *</label>
+                      <input
+                        type="tel"
+                        required
+                        value={form.phone}
+                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                        className="w-full px-6 py-4 rounded-xl border-2 border-stone-200 focus:border-[#7ab800] focus:ring-4 focus:ring-[#7ab800]/10 outline-none transition-all font-medium"
+                        placeholder="+91 98765 43210"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-stone-700 font-black text-[10px] uppercase tracking-widest mb-2">FULL ADDRESS *</label>
+                    <textarea
+                      required
+                      value={form.address}
+                      onChange={(e) => setForm({ ...form, address: e.target.value })}
+                      rows={3}
+                      className="w-full px-6 py-4 rounded-xl border-2 border-stone-200 focus:border-[#7ab800] focus:ring-4 focus:ring-[#7ab800]/10 outline-none transition-all font-medium resize-none"
+                      placeholder="Complete address with city and state"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-stone-700 font-black text-[10px] uppercase tracking-widest mb-2">ADDITIONAL DETAILS (OPTIONAL)</label>
+                    <textarea
+                      value={form.message}
+                      onChange={(e) => setForm({ ...form, message: e.target.value })}
+                      rows={4}
+                      className="w-full px-6 py-4 rounded-xl border-2 border-stone-200 focus:border-[#7ab800] focus:ring-4 focus:ring-[#7ab800]/10 outline-none transition-all font-medium resize-none"
+                      placeholder="Any specific questions or urgent requirements..."
+                    />
+                  </div>
+
+                  <div className="bg-amber-50 border-2 border-amber-200 rounded-2xl p-6">
+                    <p className="text-amber-800 text-sm font-medium leading-relaxed">
+                      <strong className="font-black">Note:</strong> Our team will contact you within 24 hours to verify your eligibility and guide you through the documentation process. All assistance is completely free.
+                    </p>
+                  </div>
+
+                  <Button
+                    type="submit"
+                    className="w-full bg-[#7ab800] hover:bg-[#5b8a00] text-white py-5 font-black uppercase tracking-widest shadow-xl"
+                  >
+                    SUBMIT REQUEST
+                  </Button>
+
+                  <p className="text-stone-400 text-[10px] text-center uppercase tracking-widest leading-relaxed">
+                    Your information is confidential and will only be used for scheme assistance.
+                  </p>
+                </form>
+              </div>
+            )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Custom Scrollbar Styles */}
+      <style jsx global>{`
+        .custom-scrollbar::-webkit-scrollbar {
+          width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+          background: transparent;
+          margin: 1.5rem 0;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+          background: #d6d3d1;
+          border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+          background: #a8a29e;
+        }
+      `}</style>
     </main>
   );
 }

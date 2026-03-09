@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import { Container } from "@/components/ui/Elements";
 import { Users, Mail, Phone, ChevronRight, BarChart3, Globe, ShieldCheck } from "lucide-react";
 import Button from "@/components/ui/Button";
@@ -10,31 +11,36 @@ export default function BoardPage() {
             name: "Saurabh Dev",
             role: "Managing Trustee",
             desc: "Founder and Lead for all field operations in 38+ cities.",
-            icon: Users
+            icon: Users,
+            id: "saurabh-dev"
         },
         {
             name: "Dr. Ananya Sharma",
             role: "Medical Compliance Officer",
             desc: "Expert in legal post-mortem and forensic clearance processes.",
-            icon: ShieldCheck
+            icon: ShieldCheck,
+            id: "dr-ananya-sharma"
         },
         {
             name: "Pandit Ravi Shastri",
             role: "Sacred Rites Advisor",
             desc: "Ensures every ritual is conducted as per Vedic traditions with absolute dignity.",
-            icon: Users
+            icon: Users,
+            id: "pandit-ravi-shastri"
         },
         {
             name: "Rajesh Khanna",
             role: "Operational Logistics",
             desc: "Coordinates the 400+ Saathi force and volunteer response units.",
-            icon: BarChart3
+            icon: BarChart3,
+            id: "rajesh-khanna"
         },
         {
             name: "Sunita Reddy",
             role: "Legal & Transparency lead",
             desc: "Oversees 80G filings, government relations, and audit reports.",
-            icon: ShieldCheck
+            icon: ShieldCheck,
+            id: "sunita-reddy"
         }
     ];
 
@@ -73,12 +79,14 @@ export default function BoardPage() {
                                 </p>
 
                                 <div className="flex items-center gap-4 border-t border-stone-50 pt-8 mt-auto">
-                                    <button className="w-10 h-10 rounded-full bg-stone-50 flex items-center justify-center hover:bg-[#7ab800] hover:text-white transition-all">
+                                    <a href={`mailto:${member.id}@mokshaseva.org`} className="w-10 h-10 rounded-full bg-stone-50 flex items-center justify-center hover:bg-[#7ab800] hover:text-white transition-all">
                                         <Mail size={16} />
-                                    </button>
-                                    <button className="flex-1 px-6 py-2.5 rounded-full bg-stone-50 text-[10px] font-black uppercase tracking-widest text-stone-400 hover:text-stone-800 transition-colors flex items-center justify-between group-hover:bg-[#7ab800]/5 group-hover:text-[#7ab800]">
-                                        VIEW PROFILE <ChevronRight size={14} />
-                                    </button>
+                                    </a>
+                                    <Link href={`/board/profile/${member.id}`} className="flex-1">
+                                        <button className="w-full px-6 py-2.5 rounded-full bg-stone-50 text-[10px] font-black uppercase tracking-widest text-stone-400 hover:text-stone-800 transition-colors flex items-center justify-between group-hover:bg-[#7ab800]/5 group-hover:text-[#7ab800]">
+                                            VIEW PROFILE <ChevronRight size={14} />
+                                        </button>
+                                    </Link>
                                 </div>
                             </div>
                         ))}
@@ -93,9 +101,11 @@ export default function BoardPage() {
                                 We are looking for experts in law, spirituality, and medicine to help us scale
                                 the mission across 100+ cities.
                             </p>
-                            <Button className="w-full bg-white text-[#7ab800] font-black py-4 hover:shadow-[0_20px_40px_rgba(255,255,255,0.2)]">
-                                APPLY TO BOARD
-                            </Button>
+                            <Link href="/board/apply">
+                                <Button className="w-full bg-white text-[#7ab800] font-black py-4 hover:shadow-[0_20px_40px_rgba(255,255,255,0.2)]">
+                                    APPLY TO BOARD
+                                </Button>
+                            </Link>
                         </div>
                     </div>
                 </Container>

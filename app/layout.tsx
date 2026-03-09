@@ -4,6 +4,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import SocialFloating from "@/components/layout/SocialFloating";
 import EmergencyFloating from "@/components/layout/EmergencyFloating";
+import ChatBot from "@/components/layout/ChatBot";
 
 export const metadata: Metadata = {
   title: {
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <SocialFloating />
         <EmergencyFloating />
+        <ChatBot />
         <Footer />
       </body>
     </html>

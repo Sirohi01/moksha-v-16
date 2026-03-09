@@ -95,8 +95,8 @@ export default function ContactPage() {
                   {[
                     { city: "Mumbai", name: "Priya Iyer", phone: "+91 98765 00001" },
                     { city: "Chennai", name: "Kavitha Rajan", phone: "+91 98765 00002" },
-                    { city: "Bangalore", name: "Arjun Bhatia", phone: "+91 98765 00003" },
-                    { city: "Lucknow", name: "Sunita Devi", phone: "+91 98765 00004" },
+                    // { city: "Bangalore", name: "Arjun Bhatia", phone: "+91 98765 00003" },
+                    // { city: "Lucknow", name: "Sunita Devi", phone: "+91 98765 00004" },
                   ].map((reg) => (
                     <div key={reg.city} className="flex items-center justify-between py-2 border-b border-cream-100 last:border-0">
                       <div>

@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import { Container } from "@/components/ui/Elements";
 import { Heart, Flower, ShieldCheck, Mail, Phone, ChevronRight, Calendar } from "lucide-react";
 import Button from "@/components/ui/Button";
@@ -47,9 +48,11 @@ export default function TributePage() {
                                     {family.desc}
                                 </p>
 
-                                <button className="flex items-center justify-between w-full px-10 py-5 rounded-full bg-stone-900 border border-transparent text-white text-[12px] font-black uppercase tracking-widest hover:bg-stone-800 transition-all shadow-xl shadow-stone-900/10">
-                                    Sponsor This Tribute <ChevronRight size={14} />
-                                </button>
+                                <Link href="/donate">
+                                    <button className="flex items-center justify-between w-full px-10 py-5 rounded-full bg-stone-900 border border-transparent text-white text-[12px] font-black uppercase tracking-widest hover:bg-stone-800 transition-all shadow-xl shadow-stone-900/10">
+                                        Sponsor This Tribute <ChevronRight size={14} />
+                                    </button>
+                                </Link>
                             </div>
                         ))}
                     </div>
@@ -74,7 +77,9 @@ export default function TributePage() {
                                 When we do it in the name of our own ancestors, we create a circle of divinity
                                 that heals the entire world.&quot;
                             </p>
-                            <Button className="w-full md:w-auto px-12 py-5 bg-[#7ab800] rounded-full text-[12px] font-black shadow-2xl shadow-[#7ab800]/20">START A TRIBUTE NOW</Button>
+                            <Link href="/donate">
+                                <Button className="w-full md:w-auto px-12 py-5 bg-[#7ab800] rounded-full text-[12px] font-black shadow-2xl shadow-[#7ab800]/20">START A TRIBUTE NOW</Button>
+                            </Link>
                         </div>
                     </div>
                 </Container>

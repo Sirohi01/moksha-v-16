@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import { Container } from "@/components/ui/Elements";
 import { Heart, ShieldCheck, Mail, Phone, ChevronRight, Activity, Users, Globe } from "lucide-react";
 import Button from "@/components/ui/Button";
@@ -76,7 +77,9 @@ export default function DignityForAllPage() {
                                     <div className="w-full h-3 bg-white/10 rounded-full mb-10 overflow-hidden">
                                         <div className="h-full bg-[#7ab800] w-[68%]" />
                                     </div>
-                                    <Button className="w-full bg-white text-stone-900 font-black py-4 rounded-2xl">CONTRIBUTE NOW</Button>
+                                    <Link href="/donate">
+                                        <Button className="w-full bg-white text-stone-900 font-black py-4 rounded-2xl">CONTRIBUTE NOW</Button>
+                                    </Link>
                                 </div>
 
                                 <div className="bg-white rounded-[3rem] p-10 border border-stone-200 shadow-sm">

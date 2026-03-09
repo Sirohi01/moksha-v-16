@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import { Container } from "@/components/ui/Elements";
 import { Heart, Globe, ShieldCheck, Mail, Phone, ChevronRight, Briefcase, BarChart3 } from "lucide-react";
 import Button from "@/components/ui/Button";
@@ -47,9 +48,11 @@ export default function CorporatePage() {
                                     {model.desc}
                                 </p>
 
-                                <button className="flex items-center justify-between w-full px-10 py-5 rounded-full bg-stone-900 border border-transparent text-white text-[12px] font-black uppercase tracking-widest hover:bg-stone-800 transition-all shadow-xl shadow-stone-900/10">
-                                    Get Partnership Deck <ChevronRight size={14} />
-                                </button>
+                                <Link href="/contact">
+                                    <button className="flex items-center justify-between w-full px-10 py-5 rounded-full bg-stone-900 border border-transparent text-white text-[12px] font-black uppercase tracking-widest hover:bg-stone-800 transition-all shadow-xl shadow-stone-900/10">
+                                        Get Partnership Deck <ChevronRight size={14} />
+                                    </button>
+                                </Link>
                             </div>
                         ))}
                     </div>
@@ -82,9 +85,11 @@ export default function CorporatePage() {
                             <div className="aspect-video rounded-[3rem] overflow-hidden shadow-2xl relative group">
                                 <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=2000&auto=format&fit=crop" alt="Corporate Partnership" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" />
                                 <div className="absolute inset-0 bg-stone-900/40 flex items-center justify-center">
-                                    <button className="bg-white w-20 h-20 rounded-full flex items-center justify-center text-[#7ab800] shadow-2xl hover:scale-110 transition-all">
-                                        <ChevronRight size={32} />
-                                    </button>
+                                    <Link href="/documentaries">
+                                        <button className="bg-white w-20 h-20 rounded-full flex items-center justify-center text-[#7ab800] shadow-2xl hover:scale-110 transition-all">
+                                            <ChevronRight size={32} />
+                                        </button>
+                                    </Link>
                                 </div>
                             </div>
                         </div>

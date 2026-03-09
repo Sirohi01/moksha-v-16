@@ -42,7 +42,7 @@ export default function EmergencyFloating() {
             <button
                 onClick={() => setIsOpen(!isOpen)}
                 className={cn(
-                    "w-16 h-16 rounded-3xl flex items-center justify-center shadow-2xl transition-all duration-500 relative group overflow-hidden border-2",
+                    "w-14 h-14 rounded-3xl flex items-center justify-center shadow-xl transition-all duration-500 relative group overflow-hidden border-2",
                     isOpen
                         ? "bg-white text-stone-900 border-stone-200 rotate-90"
                         : "bg-stone-950 text-white hover:bg-red-600 border-red-600/20 hover:border-red-600 shadow-red-600/20"
@@ -55,11 +55,11 @@ export default function EmergencyFloating() {
                 )}
 
                 {isOpen ? (
-                    <X size={28} className="transition-transform duration-500" />
+                    <X size={24} className="transition-transform duration-500" />
                 ) : (
                     <div className="flex flex-col items-center justify-center">
-                        <ShieldAlert size={28} className="group-hover:scale-110 transition-transform" />
-                        <span className="text-[7px] font-black uppercase tracking-tight mt-1">SOS</span>
+                        <ShieldAlert size={24} className="group-hover:scale-110 transition-transform" />
+                        <span className="text-[7px] font-black uppercase tracking-tight mt-0.5">SOS</span>
                     </div>
                 )}
             </button>
