@@ -43,9 +43,35 @@ export default function ContactPage() {
 
   const handleSubmit = async () => {
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 1200));
-    setLoading(false);
-    setSubmitted(true);
+    
+    try {
+      // Validate required fields
+      if (!form.name || !form.email || !form.subject || !form.message) {
+        alert('Please fill in all required fields');
+        setLoading(false);
+        return;
+      }
+
+      // Submit to backend
+      const response = await fetch('/api/contacts/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setSubmitted(true);
+      } else {
+        alert(data.message || 'Submission failed. Please try again.');
+      }
+    } catch (error) {
+      console.error('Contact submission error:', error);
+      alert('Something went wrong. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

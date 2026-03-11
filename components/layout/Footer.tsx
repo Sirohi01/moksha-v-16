@@ -5,6 +5,8 @@ import { Container } from "@/components/ui/Elements";
 const footerLinks = {
   Mission: [
     { label: "Our Story", href: "/about" },
+    { label: "Why Moksha Seva", href: "/why-moksha-seva" },
+    { label: "Our Impact", href: "/impact" },
     { label: "Cremation Services", href: "/services" },
     { label: "The Reach", href: "/our-reach" },
     { label: "Transparency", href: "/transparency" },
@@ -13,6 +15,7 @@ const footerLinks = {
     { label: "Report a Body", href: "/report" },
     { label: "Volunteer Portal", href: "/volunteer" },
     { label: "Stories of Change", href: "/stories" },
+    { label: "Testimonials", href: "/testimonials" },
     { label: "Remembrance Wall", href: "/remembrance" },
   ],
   Legacy: [

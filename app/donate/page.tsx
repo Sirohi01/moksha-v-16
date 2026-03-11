@@ -84,14 +84,102 @@ export default function DonatePage() {
 
   const handleDonate = async () => {
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 1800));
-    setLoading(false);
-    setSubmitted(true);
+    
+    try {
+      // Validate required fields
+      if (!form.name || !form.email || !form.phone) {
+        alert('Please fill in all required fields');
+        setLoading(false);
+        return;
+      }
+
+      if (!form.agreeToTerms || !form.agreeToRefundPolicy) {
+        alert('Please agree to terms and refund policy');
+        setLoading(false);
+        return;
+      }
+
+      // Step 1: Create Razorpay order
+      const orderResponse = await fetch('/api/donations/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: finalAmount }),
+      });
+
+      const orderData = await orderResponse.json();
+
+      if (!orderData.success) {
+        throw new Error(orderData.message || 'Failed to create order');
+      }
+
+      const { order } = orderData;
+
+      // Step 2: Open Razorpay checkout
+      const options = {
+        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+        amount: order.amount,
+        currency: order.currency,
+        name: 'Moksha Seva',
+        description: 'Donation for Dignified Cremation Services',
+        order_id: order.id,
+        handler: async function (response: any) {
+          try {
+            // Step 3: Verify payment
+            const verifyResponse = await fetch('/api/donations/verify', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                razorpayOrderId: response.razorpay_order_id,
+                razorpayPaymentId: response.razorpay_payment_id,
+                razorpaySignature: response.razorpay_signature,
+                donationData: {
+                  ...form,
+                  amount: finalAmount,
+                },
+              }),
+            });
+
+            const verifyData = await verifyResponse.json();
+
+            if (verifyData.success) {
+              setSubmitted(true);
+            } else {
+              alert('Payment verification failed. Please contact support.');
+            }
+          } catch (error) {
+            console.error('Verification error:', error);
+            alert('Payment verification failed. Please contact support.');
+          } finally {
+            setLoading(false);
+          }
+        },
+        prefill: {
+          name: form.name,
+          email: form.email,
+          contact: form.phone,
+        },
+        theme: {
+          color: '#f97316',
+        },
+        modal: {
+          ondismiss: function() {
+            setLoading(false);
+          }
+        }
+      };
+
+      const rzp = new (window as any).Razorpay(options);
+      rzp.open();
+    } catch (error) {
+      console.error('Donation error:', error);
+      alert('Something went wrong. Please try again.');
+      setLoading(false);
+    }
   };
 
   if (submitted) {
     return (
-      <section className="min-h-[70vh] flex items-center justify-center bg-cream-50">
+      <section className="min-h-[50vh] md:min-h-[60vh] lg:min-h-[70vh] flex items-center justify-center bg-cream-50">
         <div className="text-center max-w-md mx-auto px-4">
           <div className="w-20 h-20 bg-saffron-100 rounded-full flex items-center justify-center mx-auto mb-6">
             <CheckCircle className="w-10 h-10 text-saffron-600" />

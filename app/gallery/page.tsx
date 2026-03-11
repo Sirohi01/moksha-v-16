@@ -1,8 +1,7 @@
 "use client";
-import type { Metadata } from "next";
 import { Container } from "@/components/ui/Elements";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { X, Maximize2, Camera, MapPin, Calendar } from "lucide-react";
 const galleryImages = [
     {
@@ -141,7 +140,7 @@ export default function GalleryPage() {
     return (
         <div className="bg-cream-50 min-h-screen">
             {/* --- HERO SECTION --- */}
-            <section className="relative h-[75vh] flex items-center overflow-hidden bg-gradient-to-br from-stone-900 via-stone-800 to-saffron-950">
+            <section className="relative h-[50vh] md:h-[65vh] lg:h-[75vh] flex items-center overflow-hidden bg-gradient-to-br from-stone-900 via-stone-800 to-saffron-950">
                 <div className="absolute inset-0 opacity-30">
                     <Image
                         src="/gallery/hero_mission_1.png"

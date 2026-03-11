@@ -125,7 +125,7 @@ export function Container({ size = "xl", className, children, ...props }: Contai
   };
   return (
     <div
-      className={cn("mx-auto px-2 sm:px-3 lg:px-4", sizes[size], className)}
+      className={cn("mx-auto px-1 sm:px-2 lg:px-3", sizes[size], className)}
       {...props}
     >
       {children}

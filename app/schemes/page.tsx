@@ -16,10 +16,30 @@ export default function SchemesPage() {
     message: ""
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    // Backend API call would go here
+    
+    try {
+      const response = await fetch('/api/scheme-requests/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(form),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setSubmitted(true);
+      } else {
+        console.error('Failed to submit scheme request:', data.message);
+        // You could add error handling here
+      }
+    } catch (error) {
+      console.error('Error submitting scheme request:', error);
+      // You could add error handling here
+    }
   };
 
   const openForm = (schemeTitle: string) => {

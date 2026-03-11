@@ -20,11 +20,43 @@ export default function ApplyToBoardPage() {
         references: ""
     });
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        setSubmitted(true);
-        // Backend API call would go here
+        setLoading(true);
+
+        try {
+            // Validate required fields
+            if (!form.name || !form.email || !form.phone || !form.location || 
+                !form.expertise || !form.experience || !form.education || 
+                !form.motivation || !form.availability) {
+                alert('Please fill in all required fields');
+                setLoading(false);
+                return;
+            }
+
+            // Submit to backend
+            const response = await fetch('/api/board-applications/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(form),
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                setSubmitted(true);
+            } else {
+                alert(data.message || 'Submission failed. Please try again.');
+            }
+        } catch (error) {
+            console.error('Board application error:', error);
+            alert('Something went wrong. Please try again.');
+        } finally {
+            setLoading(false);
+        }
     };
+
+    const [loading, setLoading] = useState(false);
 
     if (submitted) {
         return (

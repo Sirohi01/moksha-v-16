@@ -1,17 +1,16 @@
 "use client";
 import Link from "next/link";
 import {
-  Flame, Users, Heart, FileText, Star, Shield, Play,
-  HandHeart, Globe, ArrowRight, Cross, HelpingHand,
-  Activity, Scale, Building2, ShieldCheck, Handshake
+  Flame, Users, Heart, FileText, Star, Play,
+  Cross, HelpingHand, Globe, ShieldCheck, Handshake
 } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { Container } from "@/components/ui/Elements";
 import { useState, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
-// Optimized Hero Slides - Sorted for Hindu Sacred Rituals and Dignified Departure
-const heroSlides = [
+// Default fallback data
+const defaultHeroSlides = [
   "/gallery/image1.png",
   "/gallery/image2.png",
   "/gallery/image3.png",
@@ -20,7 +19,7 @@ const heroSlides = [
   "/gallery/image6.png",
 ];
 
-const programmes = [
+const defaultProgrammes = [
   { title: "LAST RIDE", icon: Flame, color: "text-orange-600", dot: "bg-orange-50", desc: "Providing dignified transportation and final rites for unclaimed souls." },
   { title: "DESTITUTE CARE", icon: Heart, color: "text-rose-600", dot: "bg-rose-50", desc: "Supporting poor families with logistical and financial aid during loss." },
   { title: "ADVOCACY", icon: Users, color: "text-blue-600", dot: "bg-blue-50", desc: "Sensitizing communities about the right to a dignified departure." },
@@ -29,7 +28,7 @@ const programmes = [
   { title: "EMERGENCY", icon: Cross, color: "text-red-600", dot: "bg-red-50", desc: "Responding to mass tragedies and natural disasters with swiftness." },
 ];
 
-const sdgs = [
+const defaultSdgs = [
   { n: "01", t: "FINAL DIGNITY", c: "bg-orange-600", i: Heart },
   { n: "02", t: "SACRED RITES", c: "bg-[#7ab800]", i: Flame },
   { n: "03", t: "RESTORING HUMANITY", c: "bg-sky-700", i: Users },
@@ -37,38 +36,181 @@ const sdgs = [
   { n: "05", t: "MISSION UNITY", c: "bg-indigo-600", i: Handshake },
 ];
 
-const testimonialSlides = [
+const defaultTestimonials = [
   { quote: "Moksha Seva provided a dignified farewell when we had no one else to turn to.", author: "Rajesh K., Beneficiary" },
   { quote: "Their dedication to the sacred rites of unclaimed souls is truly divine work.", author: "Pritam S., Local Partner" },
   { quote: "A world-class organization that treats every human being with ultimate respect.", author: "Anita D., Volunteer" },
 ];
 
-const govPartners = [
+const defaultGovPartners = [
   { name: "MCG", label: "MUNICIPAL CORPORATION" },
   { name: "UP GOVT", label: "DEPARTMENT OF HEALTH" },
   { name: "DELHI POLICE", label: "INSTITUTIONAL PARTNER" },
   { name: "NRHM", label: "NATIONAL HEALTH MISSION" },
 ];
 
-const campaigns = [
+const defaultCampaigns = [
   { t: "KASHI GHAT MISSION", d: "Revitalizing the final rites facilities at the sacred Manikarnika Ghat.", targeted: "₹5,00,000", raised: "₹3,20,000", p: "64%", img: "/gallery/image1.png" },
   { t: "NEW ANTIM YATRA VAN", d: "Aiding the purchase of a specialized mobile unit for the Delhi-NCR hub.", targeted: "₹12,00,000", raised: "₹7,80,000", p: "65%", img: "/gallery/hero_moksha_1.png" },
   { t: "SACRED OIL FUND", d: "Ensuring a steady supply of traditional oils and materials for unclaimed rites.", targeted: "₹1,00,000", raised: "₹85,000", p: "85%", img: "/gallery/gallery_peaceful_departure_1772861335733.png" },
 ];
 
-const timeline = [
+const defaultTimeline = [
   { year: "2018", event: "Mission started in a single city with 1 volunteer.", icon: Star, desc: "A humble beginning focused on the unclaimed souls of a single city hub." },
   { year: "2020", event: "Reached the milestone of 500+ dignified cremations.", icon: Heart, desc: "Establishing ourselves as a beacon of hope for the destitute during times of loss." },
   { year: "2023", event: "Expanded to 30+ cities across Northern India.", icon: Globe, desc: "Scaling our specialized mobile units to serve a wider humanitarian landscape." },
   { year: "2026", event: "Operating in 38 cities with 400+ active volunteers.", icon: Users, desc: "A national force for terminal dignity, powered by thousands of supporters." },
 ];
 
-const mediaLogos = ["TIMES OF INDIA", "DAINIK BHASKAR", "AAJ TAK", "NDTV", "HINDUSTAN TIMES"];
+const defaultMediaLogos = ["TIMES OF INDIA", "DAINIK BHASKAR", "AAJ TAK", "NDTV", "HINDUSTAN TIMES"];
+
+// Content interface
+interface HomepageContent {
+  hero: {
+    heading: string;
+    description: string;
+    ctaText: string;
+    ctaLink: string;
+    secondaryCtaText: string;
+    secondaryCtaLink: string;
+    images: Array<{ src: string; alt: string }>;
+  };
+  programmes: {
+    heading: string;
+    description: string;
+  };
+  impact: {
+    stats: Array<{ label: string; value: string; icon: string }>;
+  };
+  cities: {
+    heading: string;
+    description: string;
+    cities: string[];
+  };
+  mission: {
+    heading: string;
+    description: string;
+    pillars: Array<{ title: string; description: string }>;
+  };
+  stories: {
+    heading: string;
+    description: string;
+    stories: Array<{ image: string; title: string }>;
+  };
+  volunteer: {
+    heading: string;
+    description: string;
+    ctaText: string;
+    ctaLink: string;
+    secondaryCtaText: string;
+    secondaryCtaLink: string;
+    backgroundImage: string;
+  };
+  campaigns: {
+    heading: string;
+    description: string;
+    campaigns: Array<{
+      title: string;
+      description: string;
+      targeted: string;
+      raised: string;
+      percentage: string;
+      image: string;
+    }>;
+  };
+  testimonials: {
+    heading: string;
+    testimonials: Array<{ quote: string; author: string }>;
+  };
+  faq: {
+    heading: string;
+    faqs: Array<{ question: string; answer: string }>;
+  };
+  legacy: {
+    heading: string;
+    description: string;
+    ctaText: string;
+    ctaLink: string;
+    image: string;
+  };
+  timeline: {
+    heading: string;
+    events: Array<{ year: string; event: string; icon: any; desc: string }>;
+  };
+  transparency: {
+    heading: string;
+    description: string;
+    stats: Array<{ label: string; percentage: string }>;
+  };
+  media: {
+    heading: string;
+    logos: Array<string | { name: string }>;
+  };
+}
 
 export default function HomePage() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
+  const [content, setContent] = useState<HomepageContent | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Load homepage content from API
+  useEffect(() => {
+    const loadContent = async () => {
+      try {
+        setLoading(true);
+        console.log('Loading homepage content...');
+        
+        const response = await fetch('/api/homepage/content');
+        const data = await response.json();
+        
+        console.log('Homepage API response:', data.success, data.content ? 'has content' : 'no content');
+        
+        if (data.success && data.content) {
+          setContent(data.content);
+          console.log('Homepage content loaded successfully');
+        } else {
+          console.warn('Failed to load homepage content, using defaults');
+          setContent(null); // Will use fallback content
+        }
+      } catch (err) {
+        console.error('Error loading homepage content:', err);
+        setError('Failed to load content');
+        setContent(null); // Will use fallback content
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadContent();
+
+    // Set up polling to check for content updates every 30 seconds
+    const pollInterval = setInterval(() => {
+      console.log('Polling for content updates...');
+      loadContent();
+    }, 30000);
+    
+    return () => clearInterval(pollInterval);
+  }, []);
+
+  // Get dynamic content or fallback to defaults
+  const heroSlides = content?.hero?.images?.map(img => img.src) || defaultHeroSlides;
+  const programmes = defaultProgrammes; // Keep static for now as it has complex icon mapping
+  const sdgs = defaultSdgs; // Keep static for now as it has complex icon mapping
+  const testimonialSlides = content?.testimonials?.testimonials || defaultTestimonials;
+  const govPartners = defaultGovPartners; // Keep static
+  const campaigns = content?.campaigns?.campaigns?.map(c => ({
+    t: c.title,
+    d: c.description,
+    targeted: c.targeted,
+    raised: c.raised,
+    p: c.percentage,
+    img: c.image
+  })) || defaultCampaigns;
+  const timeline = defaultTimeline; // Keep static for now
+  const mediaLogos = defaultMediaLogos; // Keep static
 
   const startTimer = () => {
     if (timerRef.current) clearInterval(timerRef.current);
@@ -88,10 +230,42 @@ export default function HomePage() {
     };
   }, []);
 
+  // Show loading state
+  if (loading) {
+    return (
+      <div className="bg-white min-h-screen font-sans flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-[#7ab800] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-stone-600 font-medium">Loading content...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Show error state
+  if (error) {
+    return (
+      <div className="bg-white min-h-screen font-sans flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span className="text-red-600 text-2xl">⚠</span>
+          </div>
+          <p className="text-red-600 font-medium mb-4">{error}</p>
+          <button 
+            onClick={() => window.location.reload()} 
+            className="px-4 py-2 bg-[#7ab800] text-white rounded-lg hover:bg-[#5b8a00] transition-colors"
+          >
+            Retry
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-white min-h-screen font-sans">
       {/* ── HERO (HINDU RITUALS & SACRED DEPARTURE) ── */}
-      <section className="relative h-[85vh] w-full overflow-hidden bg-black border-b-[8px] border-[#7ab800]">
+      <section className="relative h-[60vh] md:h-[75vh] lg:h-[85vh] w-full overflow-hidden bg-black border-b-[8px] border-[#7ab800]">
         {heroSlides.map((src, idx) => (
           <div
             key={src}
@@ -146,17 +320,17 @@ export default function HomePage() {
       <div className="bg-[#7ab800] py-6 shadow-2xl relative z-40 border-b border-[#5b8a00]">
         <Container className="flex flex-col md:flex-row items-center justify-between gap-6">
           <h2 className="text-white font-black text-2xl md:text-3xl uppercase tracking-tighter leading-none italic drop-shadow-md">
-            DIGNITY IN DEPARTURE • SACRED RITES FOR ALL
+            {content?.hero?.heading || "DIGNITY IN DEPARTURE • SACRED RITES FOR ALL"}
           </h2>
           <div className="flex gap-4">
-            <Link href="/report">
+            <Link href={content?.hero?.ctaLink || "/report"}>
               <Button variant="secondary" className="px-10 py-4 text-sm font-black shadow-lg hover:scale-105 transition-transform">
-                REPORT A CASE
+                {content?.hero?.ctaText || "REPORT A CASE"}
               </Button>
             </Link>
-            <Link href="/donate">
+            <Link href={content?.hero?.secondaryCtaLink || "/donate"}>
               <Button variant="white" className="px-10 py-4 text-sm font-black shadow-lg hover:scale-105 transition-transform">
-                DONATE NOW
+                {content?.hero?.secondaryCtaText || "DONATE NOW"}
               </Button>
             </Link>
           </div>
@@ -167,7 +341,9 @@ export default function HomePage() {
       <section className="py-12 bg-white">
         <Container>
           <div className="text-center mb-8">
-            <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-stone-900 leading-none">OUR PROGRAMMES</h2>
+            <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-stone-900 leading-none">
+              {content?.programmes?.heading || "OUR PROGRAMMES"}
+            </h2>
             <div className="w-10 h-1 bg-[#7ab800] mx-auto mt-2" />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -188,15 +364,15 @@ export default function HomePage() {
       <section className="py-10 bg-[#7ab800] shadow-[inset_0_4px_20px_rgba(0,0,0,0.1)]">
         <Container>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {[
-              { val: "2,840+", lab: "SACRED RITES COMPLETE" },
-              { val: "38+", lab: "CITIES ACTIVE REACH" },
-              { val: "420+", lab: "MISSION VOLUNTEERS" },
-              { val: "100%", lab: "LEGAL DIGNITY" },
-            ].map((stat) => (
-              <div key={stat.lab} className="text-center text-white p-2">
-                <p className="text-3xl md:text-5xl font-black tracking-tighter mb-0.5">{stat.val}</p>
-                <p className="text-[9px] md:text-[10px] font-black uppercase tracking-widest opacity-90">{stat.lab}</p>
+            {(content?.impact?.stats || [
+              { value: "2,840+", label: "SACRED RITES COMPLETE" },
+              { value: "38+", label: "CITIES ACTIVE REACH" },
+              { value: "420+", label: "MISSION VOLUNTEERS" },
+              { value: "100%", label: "LEGAL DIGNITY" },
+            ]).map((stat) => (
+              <div key={stat.label} className="text-center text-white p-2">
+                <p className="text-3xl md:text-5xl font-black tracking-tighter mb-0.5">{stat.value}</p>
+                <p className="text-[9px] md:text-[10px] font-black uppercase tracking-widest opacity-90">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -209,7 +385,9 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row items-end justify-between mb-8 gap-6">
             <div className="max-w-xl">
               <p className="text-[#7ab800] font-black text-[10px] uppercase tracking-[0.4em] mb-2">OUR LOGISTICAL SCALE</p>
-              <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tighter text-stone-900 leading-none">WHERE WE SERVE</h2>
+              <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tighter text-stone-900 leading-none">
+                {content?.cities?.heading || "WHERE WE SERVE"}
+              </h2>
             </div>
             <div className="flex items-center gap-2 text-stone-400 font-black text-[10px] uppercase tracking-widest">
               <span>38+ CITIES</span>
@@ -218,7 +396,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-            {["KASHI", "HARIDWAR", "PRAYAGRAJ", "RISHIKESH", "DELHI-NCR", "AYODHYA", "MATHURA", "LUCKNOW", "PATNA", "UJJAIN", "GAYA", "AGRA"].map((city) => (
+            {(content?.cities?.cities || ["KASHI", "HARIDWAR", "PRAYAGRAJ", "RISHIKESH", "DELHI-NCR", "AYODHYA", "MATHURA", "LUCKNOW", "PATNA", "UJJAIN", "GAYA", "AGRA"]).map((city) => (
               <div key={city} className="bg-stone-50 border border-stone-100 p-4 rounded-2xl flex flex-col items-center justify-center group hover:bg-[#7ab800] hover:border-[#7ab800] transition-all duration-500 cursor-default">
                 <p className="text-stone-800 font-black text-[11px] group-hover:text-white transition-colors uppercase">{city}</p>
                 <div className="w-4 h-0.5 bg-stone-200 mt-2 group-hover:bg-white/40 transition-all group-hover:w-8" />
@@ -233,7 +411,9 @@ export default function HomePage() {
         <Container>
           <div className="text-center mb-8">
             <p className="text-[#7ab800] font-black text-[10px] uppercase tracking-[0.4em] mb-2 leading-none">CORE MISSION</p>
-            <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-stone-900 leading-none">MISSION PILLARS</h2>
+            <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-stone-900 leading-none">
+              {content?.mission?.heading || "MISSION PILLARS"}
+            </h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4 max-w-4xl mx-auto">
             {sdgs.map((s) => (
@@ -252,27 +432,29 @@ export default function HomePage() {
       <section className="py-12 bg-white overflow-hidden">
         <Container>
           <div className="text-center mb-10">
-            <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-stone-900 leading-none border-b-4 border-[#7ab800] inline-block pb-1">STORIES IN MOTION</h2>
+            <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-stone-900 leading-none border-b-4 border-[#7ab800] inline-block pb-1">
+              {content?.stories?.heading || "STORIES IN MOTION"}
+            </h2>
           </div>
 
           <div className="relative group/carousel">
             <div className="flex gap-4 overflow-x-auto pb-8 scrollbar-hide px-4 -mx-4">
-              {[
-                { img: "/gallery/image1.png", t: "SACRED KASHI RITES" },
-                { img: "/gallery/image2.png", t: "MISSION PRAYAGRAJ" },
-                { img: "/gallery/image3.png", t: "FINAL JOURNEY" },
-                { img: "/gallery/image4.png", t: "AMBULANCE SERVICE" },
-                { img: "/gallery/image5.png", t: "DIGNIFIED FAREWELL" },
-              ].map((story, i) => (
+              {(content?.stories?.stories || [
+                { image: "/gallery/image1.png", title: "SACRED KASHI RITES" },
+                { image: "/gallery/image2.png", title: "MISSION PRAYAGRAJ" },
+                { image: "/gallery/image3.png", title: "FINAL JOURNEY" },
+                { image: "/gallery/image4.png", title: "AMBULANCE SERVICE" },
+                { image: "/gallery/image5.png", title: "DIGNIFIED FAREWELL" },
+              ]).map((story, i) => (
                 <div key={i} className="relative min-w-[280px] md:min-w-[400px] aspect-[16/10] rounded-[2rem] overflow-hidden group shadow-lg">
-                  <img src={story.img} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt={story.t} />
+                  <img src={story.image} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt={story.title} />
                   <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/10 transition-all">
                     <div className="w-16 h-16 rounded-full bg-white/30 backdrop-blur-md flex items-center justify-center group-hover:bg-[#7ab800] transition-all">
                       <Play className="text-white fill-white ml-1" size={24} />
                     </div>
                   </div>
                   <div className="absolute bottom-5 left-6">
-                    <p className="text-white font-black uppercase text-[10px] tracking-widest">{story.t}</p>
+                    <p className="text-white font-black uppercase text-[10px] tracking-widest">{story.title}</p>
                   </div>
                 </div>
               ))}
@@ -289,7 +471,7 @@ export default function HomePage() {
       <section className="relative py-24 md:py-32 overflow-hidden bg-stone-950">
         <div className="absolute inset-0 z-0">
           <img
-            src="/gallery/image4.png"
+            src={content?.volunteer?.backgroundImage || "/gallery/image4.png"}
             className="w-full h-full object-cover grayscale-[20%] opacity-60"
             alt="Join the Mission"
           />
@@ -302,15 +484,23 @@ export default function HomePage() {
             <div className="inline-block px-4 py-1.5 rounded-full bg-[#7ab800]/10 border border-[#7ab800]/20 mb-6 backdrop-blur-md">
               <p className="text-[#7ab800] font-black text-[10px] uppercase tracking-[0.4em] leading-none">MISSION SAATHI PORTAL</p>
             </div>
-            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter text-white leading-[0.85] mb-8">STAND WITH US <br />IN THE <span className="text-[#7ab800]">FINAL JOURNEY</span></h2>
-            <p className="text-white/80 font-medium text-lg mb-10 leading-snug drop-shadow-lg">Whether you have an hour a week or a lifetime to give, your presence can bring dignity to a soul forgotten by the world. Join our specialized hubs in 38+ cities.</p>
+            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter text-white leading-[0.85] mb-8">
+              {content?.volunteer?.heading || "STAND WITH US IN THE FINAL JOURNEY"}
+            </h2>
+            <p className="text-white/80 font-medium text-lg mb-10 leading-snug drop-shadow-lg">
+              {content?.volunteer?.description || "Whether you have an hour a week or a lifetime to give, your presence can bring dignity to a soul forgotten by the world. Join our specialized hubs in 38+ cities."}
+            </p>
 
             <div className="flex flex-wrap gap-5">
-              <Link href="/volunteer">
-                <Button variant="primary" className="px-12 py-5 text-sm font-black shadow-[0_20px_40px_rgba(122,184,0,0.3)] hover:-translate-y-1 transition-all">JOIN OUR FORCE</Button>
+              <Link href={content?.volunteer?.ctaLink || "/volunteer"}>
+                <Button variant="primary" className="px-12 py-5 text-sm font-black shadow-[0_20px_40px_rgba(122,184,0,0.3)] hover:-translate-y-1 transition-all">
+                  {content?.volunteer?.ctaText || "JOIN OUR FORCE"}
+                </Button>
               </Link>
-              <Link href="/contact">
-                <Button variant="outline" className="px-12 py-5 text-sm font-black text-white border-white/40 hover:bg-white/10 transition-all backdrop-blur-sm">VIEW OPPORTUNITIES</Button>
+              <Link href={content?.volunteer?.secondaryCtaLink || "/contact"}>
+                <Button variant="outline" className="px-12 py-5 text-sm font-black text-white border-white/40 hover:bg-white/10 transition-all backdrop-blur-sm">
+                  {content?.volunteer?.secondaryCtaText || "VIEW OPPORTUNITIES"}
+                </Button>
               </Link>
             </div>
 
@@ -332,8 +522,12 @@ export default function HomePage() {
       <section className="py-14 bg-white">
         <Container>
           <div className="text-center mb-10">
-            <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-stone-900 leading-none">URGENT CAMPAIGNS</h2>
-            <p className="text-[#7ab800] font-bold text-xs mt-2 italic uppercase tracking-widest leading-none">Directly Support a Mission</p>
+            <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-stone-900 leading-none">
+              {content?.campaigns?.heading || "URGENT CAMPAIGNS"}
+            </h2>
+            <p className="text-[#7ab800] font-bold text-xs mt-2 italic uppercase tracking-widest leading-none">
+              {content?.campaigns?.description || "Directly Support a Mission"}
+            </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {campaigns.map((c) => (
@@ -366,11 +560,15 @@ export default function HomePage() {
         <Container>
           <div className="bg-white rounded-[3rem] p-8 md:p-14 border border-stone-100 shadow-2xl flex flex-col md:flex-row items-center gap-12 border-t-8 border-t-[#7ab800]">
             <div className="w-full md:w-1/3 aspect-square rounded-[2rem] overflow-hidden rotate-2 shadow-2xl grayscale hover:rotate-0 hover:grayscale-0 transition-all duration-700">
-              <img src="/gallery/image6.png" className="w-full h-full object-cover" alt="Legacy" />
+              <img src={content?.legacy?.image || "/gallery/image6.png"} className="w-full h-full object-cover" alt="Legacy" />
             </div>
             <div className="flex-1">
-              <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tighter text-stone-900 leading-none mb-4">LEAVE A LEGACY <br /><span className="text-[#7ab800]">IN THEIR HONOR</span></h2>
-              <p className="text-stone-500 font-medium text-lg leading-snug mb-8">Donate a &apos;Sacred Kit&apos; in memory of your loved ones. We will perform the rites in their name as a direct tribute to their life.</p>
+              <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tighter text-stone-900 leading-none mb-4">
+                {content?.legacy?.heading || "LEAVE A LEGACY IN THEIR HONOR"}
+              </h2>
+              <p className="text-stone-500 font-medium text-lg leading-snug mb-8">
+                {content?.legacy?.description || "Donate a 'Sacred Kit' in memory of your loved ones. We will perform the rites in their name as a direct tribute to their life."}
+              </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
                 <div className="flex items-center gap-4 p-4 rounded-2xl bg-stone-50 border border-stone-100 italic">
                   <Star className="text-orange-500 shrink-0" size={24} />
@@ -381,8 +579,10 @@ export default function HomePage() {
                   <p className="text-[10px] font-black uppercase tracking-widest leading-none">Digital Certificates</p>
                 </div>
               </div>
-              <Link href="/donate">
-                <Button variant="secondary" className="px-12 py-5 font-black uppercase tracking-tighter shadow-xl">CREATE A TRIBUTE</Button>
+              <Link href={content?.legacy?.ctaLink || "/donate"}>
+                <Button variant="secondary" className="px-12 py-5 font-black uppercase tracking-tighter shadow-xl">
+                  {content?.legacy?.ctaText || "CREATE A TRIBUTE"}
+                </Button>
               </Link>
             </div>
           </div>
@@ -395,21 +595,28 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-10">
             <div className="shrink-0 text-center md:text-left">
               <p className="text-[#7ab800] font-black text-[10px] uppercase tracking-[0.4em] mb-2 leading-none">THE CHRONICLE</p>
-              <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-white leading-none">OUR SACRED<br className="hidden md:block" /> JOURNEY</h2>
+              <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-white leading-none">
+                {content?.timeline?.heading || "OUR SACRED JOURNEY"}
+              </h2>
             </div>
 
             <div className="flex flex-wrap md:flex-nowrap items-start gap-8 md:gap-12">
-              {timeline.map((item, i) => (
-                <div key={i} className="flex flex-col items-center md:items-start max-w-[160px] group">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-8 h-8 rounded-lg bg-[#7ab800]/20 flex items-center justify-center border border-[#7ab800]/50 group-hover:bg-[#7ab800] transition-all">
-                      <item.icon size={14} className="text-[#7ab800] group-hover:text-white transition-colors" />
+              {(content?.timeline?.events || timeline).map((item, i) => {
+                // Get the icon from the default timeline if using API data, otherwise use the item's icon
+                const IconComponent = item.icon || timeline[i]?.icon || Star;
+                
+                return (
+                  <div key={i} className="flex flex-col items-center md:items-start max-w-[160px] group">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-8 h-8 rounded-lg bg-[#7ab800]/20 flex items-center justify-center border border-[#7ab800]/50 group-hover:bg-[#7ab800] transition-all">
+                        <IconComponent size={14} className="text-[#7ab800] group-hover:text-white transition-colors" />
+                      </div>
+                      <p className="text-white font-black text-xl tracking-tighter leading-none">{item.year}</p>
                     </div>
-                    <p className="text-white font-black text-xl tracking-tighter leading-none">{item.year}</p>
+                    <p className="text-stone-500 font-bold uppercase text-[10px] leading-tight tracking-wider">{item.event}</p>
                   </div>
-                  <p className="text-stone-500 font-bold uppercase text-[10px] leading-tight tracking-wider">{item.event}</p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </Container>
@@ -420,21 +627,25 @@ export default function HomePage() {
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-4xl font-black uppercase tracking-tighter text-stone-900 leading-[0.85] mb-6">TRANSPARENCY <br /><span className="text-[#7ab800]">IS OUR SANCTITY</span></h2>
-              <p className="text-stone-500 font-medium text-lg leading-snug mb-8 max-w-md">Every rupee donated to Moksha Seva is a sacred trust. We maintain 100% visibility on all our mission operational costs and final rites expenditures.</p>
+              <h2 className="text-4xl font-black uppercase tracking-tighter text-stone-900 leading-[0.85] mb-6">
+                {content?.transparency?.heading || "TRANSPARENCY IS OUR SANCTITY"}
+              </h2>
+              <p className="text-stone-500 font-medium text-lg leading-snug mb-8 max-w-md">
+                {content?.transparency?.description || "Every rupee donated to Moksha Seva is a sacred trust. We maintain 100% visibility on all our mission operational costs and final rites expenditures."}
+              </p>
               <div className="space-y-4">
-                {[
-                  { l: "Direct Mission Costs", p: "82%" },
-                  { l: "Service Maintenance", p: "12%" },
-                  { l: "Administrative Support", p: "6%" },
-                ].map((stat) => (
-                  <div key={stat.l}>
+                {(content?.transparency?.stats || [
+                  { label: "Direct Mission Costs", percentage: "82%" },
+                  { label: "Service Maintenance", percentage: "12%" },
+                  { label: "Administrative Support", percentage: "6%" },
+                ]).map((stat) => (
+                  <div key={stat.label}>
                     <div className="flex justify-between font-black uppercase text-[10px] tracking-widest mb-1.5 transform translate-y-0.5">
-                      <span>{stat.l}</span>
-                      <span>{stat.p}</span>
+                      <span>{stat.label}</span>
+                      <span>{stat.percentage}</span>
                     </div>
                     <div className="bg-stone-100 h-1.5 w-full rounded-full overflow-hidden">
-                      <div className="bg-[#7ab800] h-full rounded-full" style={{ width: stat.p }} />
+                      <div className="bg-[#7ab800] h-full rounded-full" style={{ width: stat.percentage }} />
                     </div>
                   </div>
                 ))}
@@ -461,10 +672,14 @@ export default function HomePage() {
       {/* ── MEDIA RECOGNITION (NEW) ── */}
       <section className="py-10 bg-white">
         <Container>
-          <p className="text-center text-stone-400 font-black text-[10px] uppercase tracking-[0.4em] mb-8">IN NATIONAL MEDIA</p>
+          <p className="text-center text-stone-400 font-black text-[10px] uppercase tracking-[0.4em] mb-8">
+            {content?.media?.heading || "IN NATIONAL MEDIA"}
+          </p>
           <div className="flex flex-wrap items-center justify-center gap-10 md:gap-20 opacity-30 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-1000">
-            {mediaLogos.map((logo) => (
-              <div key={logo} className="text-xl md:text-2xl font-black uppercase tracking-tighter text-stone-900 border-x border-stone-900/10 px-4">{logo}</div>
+            {(content?.media?.logos || mediaLogos).map((logo) => (
+              <div key={typeof logo === 'string' ? logo : logo.name} className="text-xl md:text-2xl font-black uppercase tracking-tighter text-stone-900 border-x border-stone-900/10 px-4">
+                {typeof logo === 'string' ? logo : logo.name}
+              </div>
             ))}
           </div>
         </Container>
@@ -516,17 +731,19 @@ export default function HomePage() {
         <Container>
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-2xl font-black uppercase tracking-tighter text-stone-900 border-b-4 border-[#7ab800] inline-block pb-1">FREQUENT QUESTIONS</h2>
+              <h2 className="text-2xl font-black uppercase tracking-tighter text-stone-900 border-b-4 border-[#7ab800] inline-block pb-1">
+                {content?.faq?.heading || "FREQUENT QUESTIONS"}
+              </h2>
             </div>
             <div className="space-y-4">
-              {[
-                { q: "HOW ARE CASES REPORTED?", a: "Our 24/7 mission helpline receives calls from police departments, hospitals, and kind-hearted citizens." },
-                { q: "ARE TRADITIONAL RITES FOLLOWED?", a: "Yes. Every 'Antyesti' is performed strictly according to sacred Hindu traditions by our staff priests." },
-                { q: "IS THE DONATION TAX-EXEMPT?", a: "Yes, Moksha Seva is a registered entity and all donations are 80G tax-exempted according to regulations." },
-              ].map((faq, i) => (
+              {(content?.faq?.faqs || [
+                { question: "HOW ARE CASES REPORTED?", answer: "Our 24/7 mission helpline receives calls from police departments, hospitals, and kind-hearted citizens." },
+                { question: "ARE TRADITIONAL RITES FOLLOWED?", answer: "Yes. Every 'Antyesti' is performed strictly according to sacred Hindu traditions by our staff priests." },
+                { question: "IS THE DONATION TAX-EXEMPT?", answer: "Yes, Moksha Seva is a registered entity and all donations are 80G tax-exempted according to regulations." },
+              ]).map((faq, i) => (
                 <div key={i} className="p-6 rounded-2xl bg-stone-50 border border-stone-100 hover:border-[#7ab800]/20 hover:bg-white transition-all group cursor-default">
-                  <p className="font-black text-sm uppercase tracking-tighter text-stone-900 mb-2 group-hover:text-[#7ab800] transition-colors">{faq.q}</p>
-                  <p className="text-stone-500 text-sm font-medium leading-relaxed">{faq.a}</p>
+                  <p className="font-black text-sm uppercase tracking-tighter text-stone-900 mb-2 group-hover:text-[#7ab800] transition-colors">{faq.question}</p>
+                  <p className="text-stone-500 text-sm font-medium leading-relaxed">{faq.answer}</p>
                 </div>
               ))}
             </div>

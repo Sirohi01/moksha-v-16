@@ -174,16 +174,63 @@ export default function VolunteerPage() {
     );
   };
 
+  const [volunteerId, setVolunteerId] = useState('');
+
   const handleSubmit = async () => {
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 1500));
-    setLoading(false);
-    setSubmitted(true);
+    
+    try {
+      // Validate required fields
+      if (!form.name || !form.email || !form.phone || !form.city || !form.state) {
+        alert('Please fill in all required fields');
+        setLoading(false);
+        return;
+      }
+
+      if (selectedTypes.length === 0) {
+        alert('Please select at least one volunteer type');
+        setLoading(false);
+        return;
+      }
+
+      if (!form.agreeToTerms) {
+        alert('Please agree to terms and conditions');
+        setLoading(false);
+        return;
+      }
+
+      // Prepare volunteer data
+      const volunteerData = {
+        ...form,
+        volunteerTypes: selectedTypes,
+      };
+
+      // Submit to backend
+      const response = await fetch('/api/volunteers/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(volunteerData),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setSubmitted(true);
+        setVolunteerId(data.volunteer.volunteerId);
+      } else {
+        alert(data.message || 'Registration failed. Please try again.');
+      }
+    } catch (error) {
+      console.error('Volunteer registration error:', error);
+      alert('Something went wrong. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (submitted) {
     return (
-      <section className="min-h-[70vh] flex items-center justify-center bg-cream-50">
+      <section className="min-h-[50vh] md:min-h-[60vh] lg:min-h-[70vh] flex items-center justify-center bg-cream-50">
         <div className="text-center max-w-md mx-auto px-4">
           <div className="w-20 h-20 bg-saffron-100 rounded-full flex items-center justify-center mx-auto mb-6">
             <CheckCircle className="w-10 h-10 text-saffron-600" />
@@ -191,10 +238,15 @@ export default function VolunteerPage() {
           <h2 className="font-serif text-2xl font-bold text-stone-800 mb-3">
             Welcome to the Moksha Seva Family!
           </h2>
-          <p className="text-stone-600 mb-6">
+          <p className="text-stone-600 mb-2">
             Thank you for registering as a volunteer. Our coordination team will reach out to you
             within 2–3 business days.
           </p>
+          {volunteerId && (
+            <p className="text-stone-500 text-sm mb-6">
+              Your Volunteer ID: <span className="font-mono font-bold text-saffron-600">{volunteerId}</span>
+            </p>
+          )}
           <button onClick={() => setSubmitted(false)} className="text-saffron-600 text-sm underline">
             Register another volunteer
           </button>

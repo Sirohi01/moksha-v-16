@@ -87,16 +87,53 @@ export default function ReportPage() {
     consentToShare: false,
   });
 
+  const [caseId, setCaseId] = useState('');
+
   const handleSubmit = async () => {
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 1500));
-    setLoading(false);
-    setSubmitted(true);
+    
+    try {
+      // Validate required fields
+      if (!form.reporterPhone || !form.exactLocation || !form.area || !form.city || 
+          !form.state || !form.locationType || !form.dateFound || !form.timeFound || 
+          !form.gender || !form.bodyCondition) {
+        alert('Please fill in all required fields');
+        setLoading(false);
+        return;
+      }
+
+      if (!form.agreeToTerms || !form.consentToShare) {
+        alert('Please agree to terms and consent');
+        setLoading(false);
+        return;
+      }
+
+      // Submit to backend
+      const response = await fetch('/api/body-reports/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setCaseId(data.caseId);
+        setSubmitted(true);
+      } else {
+        alert(data.message || 'Submission failed. Please try again.');
+      }
+    } catch (error) {
+      console.error('Body report submission error:', error);
+      alert('Something went wrong. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (submitted) {
     return (
-      <section className="min-h-[70vh] flex items-center justify-center bg-cream-50">
+      <section className="min-h-[50vh] md:min-h-[60vh] lg:min-h-[70vh] flex items-center justify-center bg-cream-50">
         <div className="text-center max-w-md mx-auto px-4">
           <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
             <CheckCircle className="w-10 h-10 text-green-600" />
@@ -106,7 +143,7 @@ export default function ReportPage() {
             Your report has been received. Our team will contact you within 24 hours.
           </p>
           <p className="text-stone-500 text-sm mb-6">
-            Case Reference: <span className="font-mono font-bold text-saffron-600">MS-2024-{Math.floor(Math.random() * 900) + 100}</span>
+            Case Reference: <span className="font-mono font-bold text-saffron-600">{caseId}</span>
           </p>
           <div className="space-y-3">
             <p className="text-stone-600 text-sm">For urgent assistance, call:</p>
